@@ -5,8 +5,7 @@ import React, {
   useState,
   useMemo,
 } from 'react';
-import { auth } from './firebaseConfig';
-import { onAuthStateChanged, User } from 'firebase/auth';
+import type { User } from 'firebase/auth';
 
 interface AuthContextType {
   user: User | null;
@@ -22,12 +21,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-    });
+    // Firebase Auth is loaded on demand so it stays out of the main bundle and
+    // doesn't delay first paint. `loading` stays true until it reports in.
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
 
-    return () => unsubscribe(); // Cleanup subscription on unmount
+    Promise.all([import('./firebaseConfig'), import('firebase/auth')])
+      .then(([{ auth }, { onAuthStateChanged }]) => {
+        if (cancelled) return;
+        unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+          setUser(currentUser);
+          setLoading(false);
+        });
+      })
+      .catch((error) => {
+        console.error('Failed to load authentication:', error);
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      unsubscribe?.(); // Cleanup subscription on unmount
+    };
   }, []);
 
   // Use useMemo to memoize the context value

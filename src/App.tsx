@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
+import './styles/appStyles';
 import {
   BrowserRouter as Router,
   Route,
@@ -12,21 +13,47 @@ import store, { persistor } from './store';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './components/Home';
-import PackageDetailPage from './components/Package/PackageDetail';
-import PackageList from './components/Package/PackageList';
-import BlogList from './components/Blog/BlogList';
-import BlogDetailPage from './components/Blog/BlogDetail';
-import BookingHome from './components/BookingHome';
-import BookingForm from './components/Booking/BookingForm';
-import BookingSuccess from './components/Booking/BookingSuccess'; // Import the BookingSuccess component
-import Auth from './components/Auth/Auth'; // Updated import for combined Auth component
-import NotFound from './components/NotFound';
-import AboutUs from './components/AboutUs';
-import RefundPolicy from './components/RefundPolicy';
-import Terms from './components/Terms';
 import { AuthProvider, useAuth } from './AuthContext';
 
-const ProtectedRoute: React.FC<{ element: React.JSX.Element }> = ({ element }) => {
+// Route-level code splitting: only the landing page ships in the main bundle.
+const PackageDetailPage = lazy(
+  () => import('./components/Package/PackageDetail'),
+);
+const PackageList = lazy(() => import('./components/Package/PackageList'));
+const BlogList = lazy(() => import('./components/Blog/BlogList'));
+const BlogDetailPage = lazy(() => import('./components/Blog/BlogDetail'));
+const BookingHome = lazy(() => import('./components/BookingHome'));
+const BookingForm = lazy(() => import('./components/Booking/BookingForm'));
+const BookingSuccess = lazy(
+  () => import('./components/Booking/BookingSuccess'),
+);
+const Auth = lazy(() => import('./components/Auth/Auth'));
+const NotFound = lazy(() => import('./components/NotFound'));
+const AboutUs = lazy(() => import('./components/AboutUs'));
+const RefundPolicy = lazy(() => import('./components/RefundPolicy'));
+const Terms = lazy(() => import('./components/Terms'));
+
+// Warm the most likely next-page chunks once the browser is idle, so clicking
+// a package card doesn't wait on a chunk download.
+if (typeof window !== 'undefined') {
+  const warm = () => {
+    import('./components/Package/PackageDetail');
+    import('./components/Package/PackageList');
+  };
+  const w = window as Window & {
+    requestIdleCallback?: (cb: () => void) => number;
+  };
+  if (w.requestIdleCallback) w.requestIdleCallback(warm);
+  else setTimeout(warm, 2000);
+}
+
+const RouteFallback = () => (
+  <div className="mountain-theme-wrapper" style={{ minHeight: '60vh' }} />
+);
+
+const ProtectedRoute: React.FC<{ element: React.JSX.Element }> = ({
+  element,
+}) => {
   const { user, loading } = useAuth();
   const tripId = new URLSearchParams(window.location.search).get('trip_id'); // Get trip_id from URL
 
@@ -42,32 +69,35 @@ const App: React.FC = () => {
         <AuthProvider>
           <Router>
             <Navbar />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about-us" element={<AboutUs />} />
-              <Route path="/refund-policy" element={<RefundPolicy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/blogs" element={<BlogList />} />
-              <Route path="/blogs/:slug" element={<BlogDetailPage />} />
-              <Route path="/packages/:slug" element={<PackageDetailPage />} />
-              <Route
-                path="/packages/type/:typeSlug"
-                element={<PackageList />}
-              />
-              <Route path="/login" element={<AuthWrapper />} /> {/* Updated */}
-              <Route
-                path="/booking"
-                element={<ProtectedRoute element={<BookingHome />} />}
-              />
-              <Route
-                path="/booking/:type"
-                element={<ProtectedRoute element={<BookingForm />} />}
-              />
-              {/* Add BookingSuccess route */}
-              <Route path="/booking/success" element={<BookingSuccess />} />
-              {/* More protected routes */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about-us" element={<AboutUs />} />
+                <Route path="/refund-policy" element={<RefundPolicy />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/blogs" element={<BlogList />} />
+                <Route path="/blogs/:slug" element={<BlogDetailPage />} />
+                <Route path="/packages/:slug" element={<PackageDetailPage />} />
+                <Route
+                  path="/packages/type/:typeSlug"
+                  element={<PackageList />}
+                />
+                <Route path="/login" element={<AuthWrapper />} />{' '}
+                {/* Updated */}
+                <Route
+                  path="/booking"
+                  element={<ProtectedRoute element={<BookingHome />} />}
+                />
+                <Route
+                  path="/booking/:type"
+                  element={<ProtectedRoute element={<BookingForm />} />}
+                />
+                {/* Add BookingSuccess route */}
+                <Route path="/booking/success" element={<BookingSuccess />} />
+                {/* More protected routes */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
             <Footer />
           </Router>
         </AuthProvider>

@@ -84,6 +84,9 @@ const Home: React.FC = () => {
                         className="d-block w-100 banner-image"
                         src={`${banner.image_url}`}
                         alt={`Slide ${index + 1}`}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : 'low'}
+                        decoding="async"
                       />
                       <div className="carousel-mountain-gradient"></div>
                     </div>
@@ -94,6 +97,9 @@ const Home: React.FC = () => {
                       className="d-block w-100 banner-image"
                       src={`${banner.image_url}`}
                       alt={`Slide ${index + 1}`}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'low'}
+                      decoding="async"
                     />
                     <div className="carousel-mountain-gradient"></div>
                   </div>
@@ -131,6 +137,9 @@ const Home: React.FC = () => {
                         variant="top"
                         src={`${pkg.image}`}
                         className="card-img"
+                        alt={pkg.name}
+                        loading="lazy"
+                        decoding="async"
                       />
                       <div className="mountain-overlay"></div>
                       <div className="location-badge">{pkg.location}</div>
@@ -229,6 +238,7 @@ const Home: React.FC = () => {
                   width="100%"
                   height="auto"
                   controls
+                  preload="none"
                   poster="https://indiantravellersteam.s3.ap-south-1.amazonaws.com/Screenshot+2025-02-07+at+2.14.10%E2%80%AFPM.png"
                   className="video-player"
                 >

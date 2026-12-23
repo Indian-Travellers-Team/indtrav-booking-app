@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { fetchFeaturedPackages } from '../../api/packageTypeService';
 import type { PackageType } from '../../types/packageTypeTypes';
 import { Button } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import './styles/FeaturedPackages.css';
 
 const FeaturedPackages: React.FC = () => {
@@ -37,7 +38,13 @@ const FeaturedPackages: React.FC = () => {
       <div className="featured-packages">
         {featuredPackages.map((pkg) => (
           <div key={pkg.id} className="package">
-            <img src={pkg.image} alt={pkg.name} className="package-image" />
+            <img
+              src={pkg.image}
+              alt={pkg.name}
+              className="package-image"
+              loading="lazy"
+              decoding="async"
+            />
             <h5>{pkg.name}</h5>
             <p>
               🚌 {pkg.days}D/{pkg.nights}N - 📍 {pkg.location}
@@ -47,7 +54,11 @@ const FeaturedPackages: React.FC = () => {
                 ? `Starting from ₹${pkg.starting_price.toFixed(2)}`
                 : 'Contact for Pricing'}
             </p>
-            <Button href={`/packages/${pkg.slug}`} variant="primary">
+            <Button
+              as={Link as any}
+              to={`/packages/${pkg.slug}`}
+              variant="primary"
+            >
               Check Now 🚀
             </Button>
           </div>
