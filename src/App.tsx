@@ -26,7 +26,7 @@ import RefundPolicy from './components/RefundPolicy';
 import Terms from './components/Terms';
 import { AuthProvider, useAuth } from './AuthContext';
 
-const ProtectedRoute: React.FC<{ element: JSX.Element }> = ({ element }) => {
+const ProtectedRoute: React.FC<{ element: React.JSX.Element }> = ({ element }) => {
   const { user, loading } = useAuth();
   const tripId = new URLSearchParams(window.location.search).get('trip_id'); // Get trip_id from URL
 
