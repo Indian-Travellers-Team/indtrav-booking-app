@@ -9,8 +9,6 @@ import {
 import { Link } from 'react-router-dom';
 import { fetchPackages } from '../api/packageService';
 import { PackageMin, PackageResponse } from '../types/packageTypes';
-import { auth } from '../firebaseConfig';
-import { signOut } from 'firebase/auth';
 import { useAuth } from '../AuthContext';
 import '../styles/Navbar.css';
 
@@ -39,6 +37,10 @@ const Navbar: React.FC = () => {
 
   const handleLogout = async () => {
     try {
+      const [{ auth }, { signOut }] = await Promise.all([
+        import('../firebaseConfig'),
+        import('firebase/auth'),
+      ]);
       await signOut(auth);
       console.log('User logged out');
     } catch (error) {

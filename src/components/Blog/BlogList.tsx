@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { fetchBlogList } from '../../api/blogListService';
 import type { Blog } from '../../types/blogTypes';
 import { Container } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import FeaturedPackages from '../Package/FeaturedPackages';
 import './styles/BlogList.css';
 
@@ -67,6 +68,8 @@ const BlogList: React.FC = () => {
                         src={`${blog.first_image_url}`}
                         alt={blog.title}
                         className="blog-img"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <div className="mountain-overlay"></div>
                     </div>
@@ -78,12 +81,12 @@ const BlogList: React.FC = () => {
                           {blog.reads_min} min read
                         </span>
                       </div>
-                      <a
-                        href={`/blogs/${blog.slug}`}
+                      <Link
+                        to={`/blogs/${blog.slug}`}
                         className="mountain-read-more"
                       >
                         Read More
-                      </a>
+                      </Link>
                     </div>
                   </li>
                 ))}

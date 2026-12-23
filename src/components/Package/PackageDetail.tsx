@@ -19,17 +19,24 @@ const PackageDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        if (slug) {
-          const data = await fetchPackageDetail(slug);
-          setPackageDetail(data);
+    let cancelled = false;
+    setLoading(true);
+    setUpcomingTrips([]);
 
-          // Fetch upcoming trips using the package ID
-          if (data.id) {
-            const trips = await fetchUpcomingTrips(data.id);
-            setUpcomingTrips(trips);
-          }
+    const fetchData = async () => {
+      if (!slug) {
+        setLoading(false);
+        return;
+      }
+      try {
+        const data = await fetchPackageDetail(slug);
+        if (cancelled) return;
+        setPackageDetail(data);
+        setLoading(false); // show the page now; trips fill in when ready
+
+        if (data.id) {
+          const trips = await fetchUpcomingTrips(data.id);
+          if (!cancelled) setUpcomingTrips(trips);
         }
       } catch (error) {
         console.error(
@@ -37,10 +44,13 @@ const PackageDetailPage: React.FC = () => {
           error,
         );
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
     fetchData();
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   if (loading) {
@@ -85,6 +95,7 @@ const PackageDetailPage: React.FC = () => {
               src={packageDetail.image}
               alt={packageDetail.name}
               className="package-banner-image"
+              fetchPriority="high"
             />
             <div className="mountain-overlay"></div>
             <div className="banner-info">

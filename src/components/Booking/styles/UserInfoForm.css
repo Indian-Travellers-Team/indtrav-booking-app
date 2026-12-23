@@ -278,3 +278,8 @@
     padding: 10px;
   }
 }
+
+/* Previously supplied by the Bootstrap 4 CDN stylesheet (removed for perf) */
+.form-group {
+  margin-bottom: 1rem;
+}

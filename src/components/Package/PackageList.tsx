@@ -87,6 +87,8 @@ const PackageList: React.FC = () => {
                         src={pkg.image}
                         alt={pkg.name}
                         className="package-image"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <div className="mountain-overlay"></div>
                       <div className="package-location-badge">

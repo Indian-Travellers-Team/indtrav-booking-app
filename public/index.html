@@ -11,24 +11,26 @@
 
     <title>React App</title>
 
-    <!-- Bootstrap CSS -->
+    <!-- Warm up connections to the API and image/CDN origins -->
+    <link rel="preconnect" href="%REACT_APP_API_URL%" crossorigin />
+    <link rel="dns-prefetch" href="%REACT_APP_API_URL%" />
+    <link rel="preconnect" href="https://indiantravellersteam.s3.ap-south-1.amazonaws.com" />
+    <link rel="preconnect" href="https://indiantraveller-cms-staticfiles.s3.amazonaws.com" />
+    <link rel="dns-prefetch" href="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com" />
+
+    <!--
+      Bootstrap 5 and FontAwesome are bundled from npm (see src/index.tsx).
+      The old CDN Bootstrap 4 CSS/JS, jQuery and a second FontAwesome copy were
+      render-blocking and duplicated what the bundle already ships.
+    -->
+
+    <!-- Chat Plugin CSS (non-render-blocking) -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css"
+      href="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com/chat-plugin.css"
+      media="print"
+      onload="this.media='all'"
     />
-
-    <!-- FontAwesome for WhatsApp Icon -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <!-- Chat Plugin CSS -->
-    <link href="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com/chat-plugin.css" rel="stylesheet" />
-
-    <!-- jQuery & Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
   </head>
 
   <body>
