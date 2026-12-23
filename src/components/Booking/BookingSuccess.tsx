@@ -9,6 +9,7 @@ import './styles/BookingSuccess.css';
 import paytmIcon from '../../assets/paytm-icon.png';
 import googlePayIcon from '../../assets/google-pay-icon.png';
 import phonepeIcon from '../../assets/phonepe-logo-icon.png';
+import BookingSteps from './BookingSteps';
 
 interface BookingDetails {
   id: number;
@@ -79,6 +80,7 @@ const BookingSuccess: React.FC = () => {
 
   return (
     <Container className="booking-success-container">
+      <BookingSteps current={3} />
       <div className="booking-success-card">
         <h1 className="success-title">🎉 Congratulations!</h1>
         <p className="success-subtitle">

@@ -1,10 +1,37 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Card, Button, Container, Row, Col, Carousel } from 'react-bootstrap';
+import { Container, Carousel } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import { fetchHomeData } from '../api/homeService';
 import { HomeResponse, Section, Package } from '../types/packageTypes';
 import CallbackModal from './CallbackModal';
-import '../styles/Home.css'; // We'll keep using this but add our mountain styles
-import { useNavigate } from 'react-router-dom';
+import PackageCard from './Package/PackageCard';
+import '../styles/Home.css';
+
+const sectionId = (title: string, index: number) =>
+  `section-${index}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+const TRUST_POINTS = [
+  {
+    icon: 'fa-mountain-sun',
+    title: 'Since 2018',
+    text: 'Trips run by our own team',
+  },
+  {
+    icon: 'fa-users',
+    title: 'Thousands of travellers',
+    text: 'Have travelled with us across India',
+  },
+  {
+    icon: 'fa-route',
+    title: 'Customised itineraries',
+    text: 'Plans built around your group',
+  },
+  {
+    icon: 'fa-headset',
+    title: 'Talk to a real person',
+    text: 'Call or WhatsApp +91 75318 87472',
+  },
+];
 
 const Home: React.FC = () => {
   const [homeData, setHomeData] = useState<HomeResponse | null>(null);
@@ -16,7 +43,6 @@ const Home: React.FC = () => {
     null,
   );
   const videoRef = useRef<HTMLVideoElement>(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -30,9 +56,9 @@ const Home: React.FC = () => {
     fetchData();
   }, []);
 
-  const handleOpenModal = (packageName: string, selectedPackageId: number) => {
-    setSelectedPackageName(packageName);
-    setSelectedPackageId(selectedPackageId);
+  const handleOpenModal = (pkg: Package) => {
+    setSelectedPackageName(pkg.name);
+    setSelectedPackageId(pkg.id);
     setShowModal(true);
   };
 
@@ -50,220 +76,218 @@ const Home: React.FC = () => {
   }
 
   return (
-    <div className="mountain-theme-wrapper">
-      {/* Mountain silhouette header overlay */}
-      <div className="mountain-header-overlay">
-        <svg
-          preserveAspectRatio="none"
-          viewBox="0 0 1200 120"
-          className="mountain-svg"
-        >
-          <path d="M0,0 L0,120 L1200,120 L1200,0 L1110,60 L1020,0 L930,60 L840,0 L750,60 L660,0 L570,60 L480,0 L390,60 L300,0 L210,60 L120,0 L30,60 L0,0 Z"></path>
-        </svg>
-      </div>
+    <div className="mountain-theme-wrapper home-page">
+      {/* Hero: headline + CTAs beside the promo banner carousel. Banners are
+          designed creatives with their own text, so they are shown whole
+          (contain) rather than cropped or covered by copy. */}
+      <section id="bannerIndicators" className="home-hero">
+        <Container>
+          <div className="home-hero__grid">
+            <div className="home-hero__copy">
+              <span className="home-hero__eyebrow">
+                <i className="fa-solid fa-mountain" aria-hidden="true"></i>
+                Indian Travellers Team
+              </span>
+              <h1 className="home-hero__title">Discover Mountain Wonders</h1>
+              <p className="home-hero__sub">
+                Experience the thrill of adventure with Indian Travellers Team
+              </p>
+              <div className="home-hero__ctas">
+                <a href="#trips" className="it-btn it-btn--accent">
+                  Explore trips
+                  <i className="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                </a>
+                <a
+                  href="tel:+917531887472"
+                  className="it-btn it-btn--outline home-hero__call"
+                >
+                  <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                  Talk to a trip expert
+                </a>
+              </div>
+            </div>
 
-      <Container>
-        {/* Enhanced Banner Carousel */}
-        <section id="bannerIndicators" className="banner-carousel mb-5">
-          <div className="carousel-mountain-overlay">
-            <div className="mountain-peak-left"></div>
-            <div className="mountain-peak-right"></div>
-          </div>
-
-          <Carousel indicators={true} className="mountain-carousel">
-            {homeData.banner_list.map((banner, index) => (
-              <Carousel.Item key={index}>
-                {banner.direct_to ? (
-                  <a
-                    href={banner.direct_to}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <div className="carousel-image-container">
+            <div className="home-hero__media">
+              <Carousel
+                indicators={homeData.banner_list.length > 1}
+                controls={homeData.banner_list.length > 1}
+                className="home-hero__carousel"
+                interval={6000}
+              >
+                {homeData.banner_list.map((banner, index) => {
+                  const img = (
+                    <>
                       <img
-                        className="d-block w-100 banner-image"
+                        className="home-hero__backdrop"
+                        src={`${banner.image_url}`}
+                        alt=""
+                        aria-hidden="true"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                      <img
+                        className="home-hero__img"
                         src={`${banner.image_url}`}
                         alt={`Slide ${index + 1}`}
                         loading={index === 0 ? 'eager' : 'lazy'}
                         fetchPriority={index === 0 ? 'high' : 'low'}
                         decoding="async"
                       />
-                      <div className="carousel-mountain-gradient"></div>
-                    </div>
-                  </a>
-                ) : (
-                  <div className="carousel-image-container">
-                    <img
-                      className="d-block w-100 banner-image"
-                      src={`${banner.image_url}`}
-                      alt={`Slide ${index + 1}`}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : 'low'}
-                      decoding="async"
-                    />
-                    <div className="carousel-mountain-gradient"></div>
-                  </div>
-                )}
-                <Carousel.Caption className="mountain-caption">
-                  <h3>Discover Mountain Wonders</h3>
-                  <p>
-                    Experience the thrill of adventure with Indian Travellers
-                    Team
-                  </p>
-                </Carousel.Caption>
-              </Carousel.Item>
-            ))}
-          </Carousel>
-        </section>
-
-        {/* Package Sections with Mountain Theme */}
-        {homeData.sections.map((section: Section, index: number) => (
-          <div key={index} className="package-section mb-5">
-            <div className="section-header">
-              <h2 className="section-title mountain-title">
-                <span className="mountain-title-inner">{section.title}</span>
-              </h2>
-              <div className="mountain-divider">
-                <div className="mountain-peak"></div>
-              </div>
-            </div>
-
-            <Row className="mt-4">
-              {section.packages.map((pkg: Package) => (
-                <Col key={pkg.id} md={3} sm={6} xs={12} className="mb-4">
-                  <Card className="mountain-card">
-                    <div className="card-image-container">
-                      <Card.Img
-                        variant="top"
-                        src={`${pkg.image}`}
-                        className="card-img"
-                        alt={pkg.name}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div className="mountain-overlay"></div>
-                      <div className="location-badge">{pkg.location}</div>
-                    </div>
-                    <Card.Body className="mountain-card-body">
-                      <Card.Title className="mountain-card-title">
-                        {pkg.name}
-                      </Card.Title>
-                      <div className="mountain-card-info">
-                        <span className="duration-badge">
-                          <i className="duration-icon">🗓️</i> {pkg.days}D/
-                          {pkg.nights}N
-                        </span>
-                        <span className="price-badge">
-                          {pkg.starting_price
-                            ? `₹${pkg.starting_price.toFixed(2)}`
-                            : 'Contact for Pricing'}
-                        </span>
-                      </div>
-
-                      {/* Explore Button - Full Width */}
-                      <Button
-                        variant="primary"
-                        onClick={() => navigate(`/packages/${pkg.slug}/`)}
-                        className="explore-button"
-                      >
-                        Explore
-                      </Button>
-
-                      {/* Call Now & Request Callback in one row */}
-                      <Row className="mt-2 action-buttons">
-                        <Col xs={5} className="pe-1">
-                          <Button
-                            variant="primary"
-                            href={`tel:+917531887472`}
-                            className="call-now-btn"
-                          >
-                            📞 Call Now
-                          </Button>
-                        </Col>
-                        <Col xs={7} className="ps-1">
-                          <Button
-                            variant="custom"
-                            className="callback-btn"
-                            onClick={() => handleOpenModal(pkg.name, pkg.id)}
-                          >
-                            📩 Request Callback
-                          </Button>
-                        </Col>
-                      </Row>
-                    </Card.Body>
-                  </Card>
-                </Col>
-              ))}
-            </Row>
-
-            {/* View All Button */}
-            <div className="text-center mt-4">
-              <Button
-                variant="secondary"
-                onClick={() => navigate(`/packages/type/${section.forward_to}`)}
-                className="view-all-button"
-              >
-                View All
-              </Button>
+                    </>
+                  );
+                  return (
+                    <Carousel.Item key={index}>
+                      {banner.direct_to ? (
+                        <a
+                          href={banner.direct_to}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="home-hero__slide"
+                        >
+                          {img}
+                        </a>
+                      ) : (
+                        <div className="home-hero__slide">{img}</div>
+                      )}
+                    </Carousel.Item>
+                  );
+                })}
+              </Carousel>
             </div>
           </div>
+        </Container>
+      </section>
+
+      <Container>
+        {/* Trust strip, overlapping the hero edge */}
+        <div className="home-trust">
+          <div className="it-trust">
+            {TRUST_POINTS.map((t) => (
+              <div className="it-trust__item" key={t.title}>
+                <span className="it-trust__icon">
+                  <i className={`fa-solid ${t.icon}`} aria-hidden="true"></i>
+                </span>
+                <div>
+                  <div className="it-trust__title">{t.title}</div>
+                  <div className="it-trust__text">{t.text}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Quick-jump category chips */}
+        {homeData.sections.length > 1 && (
+          <nav id="trips" className="home-jump" aria-label="Trip categories">
+            {homeData.sections.map((section, index) => (
+              <a
+                key={index}
+                href={`#${sectionId(section.title, index)}`}
+                className="home-jump__chip"
+              >
+                {section.title}
+              </a>
+            ))}
+          </nav>
+        )}
+        {homeData.sections.length <= 1 && <div id="trips" />}
+
+        {/* Package sections */}
+        {homeData.sections.map((section: Section, index: number) => (
+          <section
+            key={index}
+            id={sectionId(section.title, index)}
+            className="it-section package-section"
+          >
+            <div className="it-section-head">
+              <div>
+                {section.packages.length > 0 && (
+                  <span className="it-eyebrow">
+                    {section.packages.length}{' '}
+                    {section.packages.length === 1 ? 'trip' : 'trips'}
+                  </span>
+                )}
+                <h2 className="it-section-title">{section.title}</h2>
+              </div>
+              <Link
+                to={`/packages/type/${section.forward_to}`}
+                className="it-btn it-btn--ghost view-all-link"
+              >
+                View all
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+            </div>
+
+            {section.packages.length > 0 ? (
+              <div className="it-grid">
+                {section.packages.map((pkg: Package) => (
+                  <PackageCard
+                    key={pkg.id}
+                    pkg={pkg}
+                    to={`/packages/${pkg.slug}/`}
+                    onRequestCallback={handleOpenModal}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="home-empty">
+                <i className="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+                <span>
+                  New departures are being added. Call{' '}
+                  <a href="tel:+917531887472">+91 7531887472</a> to hear about
+                  them first.
+                </span>
+              </div>
+            )}
+          </section>
         ))}
 
-        {/* Enhanced Testimonial Section */}
-        <section className="client-testimonials mountain-testimonials">
-          <div className="testimonial-mountain-bg">
-            <svg
-              preserveAspectRatio="none"
-              viewBox="0 0 1200 300"
-              className="testimonial-mountain-svg"
-            >
-              <path
-                d="M0,300 L0,100 L200,200 L400,50 L600,150 L800,50 L1000,150 L1200,100 L1200,300 Z"
-                fill="currentColor"
-              ></path>
-            </svg>
-          </div>
-
-          <div className="testimonial-content">
-            <h3 className="testimonial-title">
-              <span className="testimonial-title-text">
-                What Clients Say About Us?
-              </span>
-            </h3>
-
-            <div className="video-section">
-              <div className="video-wrapper">
-                <video
-                  ref={videoRef}
-                  width="100%"
-                  height="auto"
-                  controls
-                  preload="none"
-                  poster="https://indiantravellersteam.s3.ap-south-1.amazonaws.com/Screenshot+2025-02-07+at+2.14.10%E2%80%AFPM.png"
-                  className="video-player"
+        {/* Testimonial */}
+        <section className="it-section home-testimonial">
+          <div className="home-testimonial__inner">
+            <div className="home-testimonial__copy">
+              <span className="it-eyebrow">Traveller stories</span>
+              <h2 className="it-section-title">What Clients Say About Us?</h2>
+              <p className="it-section-sub">
+                Hear it straight from people who have travelled with us. Have a
+                question before you book? Our team is a call away.
+              </p>
+              <div className="home-testimonial__ctas">
+                <a href="tel:+917531887472" className="it-btn it-btn--primary">
+                  <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                  Call us
+                </a>
+                <a
+                  href="https://api.whatsapp.com/send?phone=7531887472&text=Hello team, I am contacting you regarding a trip."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="it-btn it-btn--whatsapp"
                 >
-                  <source
-                    src="https://indiantravellersteam.s3.ap-south-1.amazonaws.com/client-testimonial1.mp4"
-                    type="video/mp4"
-                  />
-                  Your browser does not support the video tag.
-                </video>
+                  <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                  WhatsApp
+                </a>
               </div>
+            </div>
+            <div className="home-testimonial__video">
+              <video
+                ref={videoRef}
+                width="100%"
+                height="auto"
+                controls
+                preload="none"
+                poster="https://indiantravellersteam.s3.ap-south-1.amazonaws.com/Screenshot+2025-02-07+at+2.14.10%E2%80%AFPM.png"
+                className="video-player"
+              >
+                <source
+                  src="https://indiantravellersteam.s3.ap-south-1.amazonaws.com/client-testimonial1.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
         </section>
       </Container>
-
-      {/* Mountain-themed footer overlay */}
-      <div className="mountain-footer-overlay">
-        <svg
-          preserveAspectRatio="none"
-          viewBox="0 0 1200 120"
-          className="mountain-svg"
-        >
-          <path d="M0,0 L0,120 L1200,120 L1200,0 L1110,60 L1020,0 L930,60 L840,0 L750,60 L660,0 L570,60 L480,0 L390,60 L300,0 L210,60 L120,0 L30,60 L0,0 Z"></path>
-        </svg>
-      </div>
 
       {/* Callback Modal */}
       <CallbackModal

@@ -448,3 +448,139 @@
     margin: 8px 0 10px;
   }
 }
+
+/* ===== UX refresh: magazine-style article grid ===== */
+.mountain-blog-wrapper .blog-container {
+  width: 100%;
+  margin: 0 auto !important;
+  padding: 32px 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.mountain-blog-wrapper .blog-subtitle {
+  text-align: left;
+  color: var(--it-muted);
+  margin: -8px 0 24px;
+  font-size: 1rem;
+}
+
+.mountain-blog-wrapper .blog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mountain-blog-wrapper .mountain-blog-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--it-surface);
+  border: 1px solid var(--it-line);
+  border-radius: var(--it-radius);
+  overflow: hidden;
+  box-shadow: var(--it-shadow-sm);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mountain-blog-wrapper .mountain-blog-card:hover {
+  box-shadow: var(--it-shadow-lg);
+  transform: translateY(-3px);
+}
+
+.mountain-blog-wrapper .blog-image-container {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  flex: none;
+}
+
+.mountain-blog-wrapper .blog-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.mountain-blog-wrapper .mountain-overlay {
+  display: none;
+}
+
+.mountain-blog-wrapper .mountain-blog-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+
+.mountain-blog-wrapper .mountain-blog-title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--it-ink);
+  margin: 0 0 10px;
+}
+
+.mountain-blog-wrapper .blog-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--it-muted);
+  margin-bottom: 14px;
+}
+
+.mountain-blog-wrapper .blog-reads {
+  color: var(--it-muted);
+}
+
+.mountain-blog-wrapper .mountain-read-more {
+  margin-top: auto;
+  align-self: flex-start;
+  background: none;
+  color: var(--it-primary);
+  padding: 0;
+  font-weight: 700;
+  box-shadow: none;
+  border: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+}
+
+.mountain-blog-wrapper .mountain-read-more::after {
+  content: ' →';
+}
+
+.mountain-blog-wrapper .mountain-read-more:hover {
+  background: none;
+  color: var(--it-primary-600);
+  transform: none;
+}
+
+@media (max-width: 991px) {
+  .mountain-blog-wrapper .blog-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mountain-blog-wrapper .blog-author {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  background: var(--it-primary-50);
+  color: var(--it-primary);
+  border-radius: 999px;
+}
+
+.mountain-blog-wrapper .blog-meta {
+  align-items: center;
+}
+
+.mountain-blog-wrapper .blog-meta > * {
+  margin: 0;
+}

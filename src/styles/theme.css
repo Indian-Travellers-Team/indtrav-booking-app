@@ -1,0 +1,972 @@
+/*
+ * theme.css — design system layer.
+ *
+ * Imported LAST (after Bootstrap, see src/index.tsx) so these tokens and
+ * overrides win the cascade. Component stylesheets keep working; this file
+ * unifies typography, colour, spacing, radius and elevation across pages.
+ *
+ * Direction (from travel-site UX research — Baymard tours & experiences,
+ * tour-operator conversion guides): calm neutral canvas, photography first,
+ * one brand colour for navigation/links, one high-contrast colour reserved
+ * for booking actions, price + duration surfaced early, trust signals close
+ * to the decision point, generous tap targets on mobile.
+ */
+
+:root {
+  /* Brand */
+  --it-primary: #4834d4;
+  --it-primary-600: #3b28b8;
+  --it-primary-50: #f0eefc;
+  --it-accent: #f2640f; /* booking CTAs only */
+  --it-accent-600: #d95406;
+  --it-accent-50: #fff3eb;
+  --it-success: #138a4b;
+  --it-success-50: #e8f6ee;
+  --it-danger: #d63031;
+  --it-warning: #c27c00;
+
+  /* Neutrals */
+  --it-ink: #1b1d2a;
+  --it-ink-2: #474b5e;
+  --it-muted: #6f7487;
+  --it-line: #e6e7ee;
+  --it-surface: #ffffff;
+  --it-canvas: #f6f7fb;
+
+  /* Type */
+  --it-font:
+    'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Shape & elevation */
+  --it-radius-sm: 8px;
+  --it-radius: 14px;
+  --it-radius-lg: 20px;
+  --it-shadow-sm: 0 1px 2px rgba(20, 22, 40, 0.06);
+  --it-shadow: 0 4px 18px rgba(20, 22, 40, 0.08);
+  --it-shadow-lg: 0 14px 40px rgba(20, 22, 40, 0.14);
+
+  --it-nav-h: 68px;
+  --it-container: 1200px;
+
+  /* Re-point Bootstrap at the brand */
+  --bs-primary: var(--it-primary);
+  --bs-primary-rgb: 72, 52, 212;
+  --bs-link-color: var(--it-primary);
+  --bs-link-color-rgb: 72, 52, 212;
+  --bs-link-hover-color: var(--it-primary-600);
+  --bs-body-font-family: var(--it-font);
+  --bs-body-color: var(--it-ink);
+  --bs-body-bg: var(--it-canvas);
+  --bs-border-radius: var(--it-radius-sm);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--it-nav-h) + 60px);
+}
+
+body {
+  font-family: var(--it-font);
+  color: var(--it-ink);
+  background-color: var(--it-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--it-ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(72, 52, 212, 0.45);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Bootstrap 5 underlines links by default; the app's design never did. */
+a {
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* The navbar is now sticky (in flow), so the per-page spacers that pushed
+   content out from under the old fixed navbar are no longer needed. */
+.mountain-header-overlay,
+.mountain-footer-overlay,
+.carousel-mountain-overlay {
+  display: none !important;
+}
+
+.mountain-theme-wrapper,
+.mountain-blog-wrapper {
+  background: var(--it-canvas) !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+  /* 'hidden' would break position: sticky for every descendant */
+  overflow-x: clip !important;
+}
+
+.package-list-container,
+.blog-detail-container,
+.mountain-booking-form,
+.booking-container {
+  margin-top: 0 !important;
+}
+
+.package-list-container,
+.blog-detail-container {
+  padding-top: 18px !important;
+}
+
+.about-us-container,
+.terms-container,
+.refund-policy-container {
+  margin-top: 32px !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--it-primary);
+  --bs-btn-border-color: var(--it-primary);
+  --bs-btn-hover-bg: var(--it-primary-600);
+  --bs-btn-hover-border-color: var(--it-primary-600);
+  --bs-btn-active-bg: var(--it-primary-600);
+  --bs-btn-active-border-color: var(--it-primary-600);
+}
+
+.it-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.it-btn:active {
+  transform: translateY(1px);
+}
+
+.it-btn--accent {
+  background: var(--it-accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(242, 100, 15, 0.28);
+}
+.it-btn--accent:hover {
+  background: var(--it-accent-600);
+  color: #fff;
+}
+
+.it-btn--primary {
+  background: var(--it-primary);
+  color: #fff;
+}
+.it-btn--primary:hover {
+  background: var(--it-primary-600);
+  color: #fff;
+}
+
+.it-btn--outline {
+  background: #fff;
+  color: var(--it-ink);
+  border-color: var(--it-line);
+}
+.it-btn--outline:hover {
+  border-color: var(--it-primary);
+  color: var(--it-primary);
+}
+
+.it-btn--ghost {
+  background: transparent;
+  color: var(--it-primary);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.it-btn--ghost:hover {
+  background: var(--it-primary-50);
+  color: var(--it-primary-600);
+}
+
+.it-btn--whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+.it-btn--whatsapp:hover {
+  background: #1ebe57;
+  color: #fff;
+}
+
+.it-btn--block {
+  width: 100%;
+}
+
+.it-btn--sm {
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+/* ---------- Shared section heading ---------- */
+.it-section {
+  padding: 56px 0 8px;
+}
+
+.it-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.it-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--it-accent);
+  margin-bottom: 6px;
+}
+
+.it-section-title {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+  margin: 0;
+}
+
+.it-section-sub {
+  margin: 6px 0 0;
+  color: var(--it-muted);
+}
+
+/* Legacy section headers used by inner pages: modernise in place */
+.section-header {
+  text-align: left !important;
+  margin-bottom: 20px !important;
+}
+.mountain-title,
+.mountain-section-title {
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+.mountain-title-inner {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--it-ink) !important;
+  font-weight: 700;
+}
+.mountain-title .mountain-title-inner {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem) !important;
+}
+.mountain-section-title .mountain-title-inner {
+  font-size: 1.25rem !important;
+}
+.mountain-divider {
+  width: 48px !important;
+  height: 4px !important;
+  margin: 10px 0 0 !important;
+  background: var(--it-accent) !important;
+  border-radius: 4px !important;
+}
+.mountain-peak,
+.mountain-title::before,
+.mountain-title::after {
+  display: none !important;
+}
+
+/* ---------- Package card (home, listings) ---------- */
+.it-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.it-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--it-surface);
+  border: 1px solid var(--it-line);
+  border-radius: var(--it-radius);
+  overflow: hidden;
+  box-shadow: var(--it-shadow-sm);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.it-card:hover {
+  box-shadow: var(--it-shadow-lg);
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+
+.it-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9eaf1;
+}
+
+.it-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.it-card:hover .it-card__media img {
+  transform: scale(1.05);
+}
+
+.it-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--it-ink);
+  box-shadow: var(--it-shadow-sm);
+}
+
+.it-chip i {
+  color: var(--it-primary);
+  font-size: 0.75rem;
+}
+
+.it-card__media .it-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.it-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 16px 18px;
+}
+
+.it-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--it-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.it-card__title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.it-card__title a {
+  color: inherit;
+}
+
+.it-card__title a:hover {
+  color: var(--it-primary);
+}
+
+.it-price {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.it-price__label {
+  font-size: 0.75rem;
+  color: var(--it-muted);
+}
+
+.it-price__value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--it-ink);
+  letter-spacing: -0.01em;
+}
+
+.it-price__unit {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--it-muted);
+  margin-left: 4px;
+}
+
+.it-price__value--ask {
+  font-size: 1.05rem;
+  color: var(--it-primary);
+}
+
+.it-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.it-card__actions .it-btn--accent {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Trust strip ---------- */
+.it-trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--it-surface);
+  border: 1px solid var(--it-line);
+  border-radius: var(--it-radius);
+  box-shadow: var(--it-shadow);
+  overflow: hidden;
+}
+
+.it-trust__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+}
+
+.it-trust__item + .it-trust__item {
+  border-left: 1px solid var(--it-line);
+}
+
+.it-trust__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--it-primary-50);
+  color: var(--it-primary);
+  font-size: 1.05rem;
+}
+
+.it-trust__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.it-trust__text {
+  color: var(--it-muted);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 991px) {
+  .it-trust {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .it-trust__item:nth-child(3) {
+    border-left: 0;
+  }
+  .it-trust__item:nth-child(n + 3) {
+    border-top: 1px solid var(--it-line);
+  }
+}
+
+@media (max-width: 575px) {
+  .it-trust__item {
+    padding: 14px;
+    gap: 10px;
+  }
+  .it-trust__icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Loading skeleton (shared) ---------- */
+.mountain-loading,
+.loading-container {
+  min-height: 60vh;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mountain-shape {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  border: 4px solid var(--it-primary-50) !important;
+  border-top-color: var(--it-primary) !important;
+  background: none !important;
+  clip-path: none !important;
+  animation: it-spin 0.8s linear infinite !important;
+}
+.mountain-shape::before,
+.mountain-shape::after {
+  display: none !important;
+}
+
+.loading-text {
+  margin-top: 14px;
+  color: var(--it-muted) !important;
+  font-weight: 500;
+}
+
+@keyframes it-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Forms & modal ---------- */
+.form-control,
+.form-select {
+  border-radius: var(--it-radius-sm);
+  border-color: var(--it-line);
+  min-height: 46px;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--it-primary);
+  box-shadow: 0 0 0 4px rgba(72, 52, 212, 0.12);
+}
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--it-ink-2);
+}
+
+.modal-content {
+  border: 0;
+  border-radius: var(--it-radius-lg);
+  box-shadow: var(--it-shadow-lg);
+}
+.modal-header,
+.modal-footer {
+  border-color: var(--it-line);
+  padding: 18px 22px;
+}
+.modal-body {
+  padding: 20px 22px;
+}
+.modal-title {
+  font-weight: 700;
+}
+
+/* ---------- Floating WhatsApp (index.html) ---------- */
+.whatsapp-float {
+  bottom: 96px !important;
+  right: 20px !important;
+  width: 56px;
+  height: 56px;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center;
+}
+.whatsapp-icon {
+  font-size: 28px !important;
+}
+
+@media (max-width: 991px) {
+  /* leave room for the package page's sticky booking bar */
+  body.has-mobile-bar .whatsapp-float {
+    bottom: 150px !important;
+  }
+  body.has-mobile-bar #app {
+    bottom: 84px !important;
+  }
+}
+
+/* ---------- Booking flow ---------- */
+.booking-steps {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 28px;
+  max-width: 560px;
+  width: 100%;
+}
+
+.booking-steps__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--it-muted);
+  text-align: center;
+}
+
+.booking-steps__item + .booking-steps__item::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--it-line);
+  z-index: 0;
+}
+
+.booking-steps__item.is-done + .booking-steps__item::before,
+.booking-steps__item.is-current::before {
+  background: var(--it-primary);
+}
+
+.booking-steps__dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--it-line);
+  color: var(--it-muted);
+  font-weight: 700;
+}
+
+.booking-steps__item.is-current .booking-steps__dot {
+  border-color: var(--it-primary);
+  color: var(--it-primary);
+  box-shadow: 0 0 0 5px var(--it-primary-50);
+}
+
+.booking-steps__item.is-current {
+  color: var(--it-ink);
+}
+
+.booking-steps__item.is-done .booking-steps__dot {
+  background: var(--it-primary);
+  border-color: var(--it-primary);
+  color: #fff;
+}
+
+/* Booking type screen */
+.home-container.booking-home {
+  height: auto;
+  min-height: calc(100vh - var(--it-nav-h) - 120px);
+  padding: 48px 16px 80px;
+  background: var(--it-canvas);
+  color: var(--it-ink);
+  justify-content: flex-start;
+}
+
+.booking-home .content-container {
+  background: transparent;
+  height: auto;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 860px;
+  padding: 0;
+  display: block;
+}
+
+.booking-home .title {
+  color: var(--it-ink);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  font-weight: 800;
+}
+
+.booking-home .title i {
+  color: var(--it-primary);
+}
+
+.booking-home .subtitle {
+  color: var(--it-muted);
+  margin: 8px 0 28px;
+}
+
+.booking-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  height: 100%;
+  padding: 26px;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid var(--it-line);
+  border-radius: var(--it-radius-lg);
+  box-shadow: var(--it-shadow-sm);
+  color: var(--it-ink);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.booking-option:hover {
+  border-color: var(--it-primary);
+  box-shadow: var(--it-shadow-lg);
+  transform: translateY(-2px);
+  color: var(--it-ink);
+}
+
+.booking-option__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--it-primary-50);
+  font-size: 1.6rem;
+}
+
+.booking-option__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.booking-option .description {
+  color: var(--it-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.booking-option__go {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--it-primary);
+  font-weight: 700;
+}
+
+/* Traveller details */
+.booking-container {
+  width: 100% !important;
+  max-width: 860px !important;
+  padding: 36px 16px 72px !important;
+}
+
+.mountain-booking-form {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.mountain-booking-form::before,
+.mountain-booking-form::after {
+  display: none !important;
+}
+
+.booking-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.booking-title {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--it-ink) !important;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem) !important;
+}
+
+.booking-subtitle {
+  color: var(--it-muted) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
+
+.mountain-trip-details,
+.mountain-user-info-form,
+.booking-success-card {
+  background: #fff !important;
+  border: 1px solid var(--it-line) !important;
+  border-radius: var(--it-radius-lg) !important;
+  box-shadow: var(--it-shadow-sm) !important;
+  transform: none !important;
+}
+
+.mountain-trip-details {
+  padding: 22px 24px !important;
+  margin-bottom: 20px !important;
+}
+
+.mountain-user-info-form {
+  padding: 26px 24px !important;
+}
+
+.mountain-trip-details::before,
+.mountain-trip-details::after,
+.mountain-user-info-form::before,
+.mountain-user-info-form::after,
+.mountain-section-title::before {
+  display: none !important;
+}
+
+.mountain-input,
+.mountain-select {
+  border-radius: var(--it-radius-sm) !important;
+  min-height: 46px;
+}
+
+.mountain-submit-btn,
+.mountain-confirm-btn {
+  background: var(--it-accent) !important;
+  border-color: var(--it-accent) !important;
+  border-radius: 999px !important;
+  min-height: 50px;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(242, 100, 15, 0.28) !important;
+}
+
+.mountain-submit-btn:hover:not(:disabled),
+.mountain-confirm-btn:hover:not(:disabled) {
+  background: var(--it-accent-600) !important;
+  border-color: var(--it-accent-600) !important;
+}
+
+.booking-success-container {
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 72px !important;
+}
+
+.booking-success-card {
+  padding: 32px !important;
+}
+
+/* ---------- Auth ---------- */
+.auth-container {
+  max-width: 440px !important;
+  margin: 48px auto 72px !important;
+  background: #fff !important;
+  border: 1px solid var(--it-line);
+  border-radius: var(--it-radius-lg) !important;
+  box-shadow: var(--it-shadow) !important;
+  padding: 32px !important;
+}
+
+/* Login nests its own card inside .auth-container; flatten the inner one */
+.auth-container .login-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.auth-title {
+  font-weight: 800 !important;
+}
+
+/* ---------- Static pages (about, terms, refund) ---------- */
+.about-us-container,
+.terms-container,
+.refund-policy-container {
+  max-width: 820px !important;
+  background: #fff;
+  border: 1px solid var(--it-line);
+  border-radius: var(--it-radius-lg);
+  box-shadow: var(--it-shadow-sm);
+  padding: clamp(20px, 4vw, 44px) !important;
+  margin-bottom: 32px !important;
+  font-family: var(--it-font) !important;
+  color: var(--it-ink-2) !important;
+  line-height: 1.7;
+}
+
+.about-us-title,
+.terms-title,
+.refund-policy-title {
+  color: var(--it-ink) !important;
+  font-weight: 800;
+}
+
+.not-found-container {
+  min-height: 60vh;
+}
+
+/* Legacy per-page font stacks (Roboto / Arial / sans-serif) → brand font */
+.package-detail-container,
+.booking-success-card {
+  font-family: var(--it-font) !important;
+}
+
+/* Keep the footer at the bottom on short pages (login, 404, booking) */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+#root > .footer-bg {
+  margin-top: auto;
+}
+#root > :has(+ .footer-bg) {
+  padding-bottom: 64px; /* room for the footer CTA band */
+}

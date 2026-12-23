@@ -4,6 +4,7 @@ import { Container, Row, Col } from 'react-bootstrap';
 import { useSelector, useDispatch } from 'react-redux';
 import { setTripId } from '../store/reducers';
 import { RootState } from '../store';
+import BookingSteps from './Booking/BookingSteps';
 import '../styles/BookingHome.css';
 
 const Home: React.FC = () => {
@@ -29,8 +30,9 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="home-container">
+    <div className="home-container booking-home">
       <Container className="content-container">
+        <BookingSteps current={1} />
         <Row className="justify-content-center text-center">
           <Col xs={12}>
             <h1 className="title">
@@ -40,31 +42,49 @@ const Home: React.FC = () => {
               Choose the type of booking that suits your needs.
             </p>
           </Col>
-          <Col xs={12} md={6} className="mb-3">
-            <Link to="/booking/single">
-              <div className="button single-booking text-center">
-                <span role="img" aria-label="Single Person Booking">
-                  👤
-                </span>{' '}
+        </Row>
+        <Row className="g-3 justify-content-center booking-options">
+          <Col xs={12} md={6}>
+            <Link to="/booking/single" className="booking-option">
+              <span
+                className="booking-option__icon"
+                role="img"
+                aria-label="Single Person Booking"
+              >
+                👤
+              </span>
+              <span className="booking-option__title">
                 Single Person Booking
-              </div>
+              </span>
+              <span className="description">
+                Select this option if you're booking for yourself.
+              </span>
+              <span className="booking-option__go">
+                Continue{' '}
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
             </Link>
-            <p className="description">
-              Select this option if you're booking for yourself.
-            </p>
           </Col>
-          <Col xs={12} md={6} className="mb-3">
-            <Link to="/booking/multiple">
-              <div className="button multiple-booking text-center">
-                <span role="img" aria-label="Multiple Person Booking">
-                  👥
-                </span>{' '}
+          <Col xs={12} md={6}>
+            <Link to="/booking/multiple" className="booking-option">
+              <span
+                className="booking-option__icon"
+                role="img"
+                aria-label="Multiple Person Booking"
+              >
+                👥
+              </span>
+              <span className="booking-option__title">
                 Multiple Person Booking
-              </div>
+              </span>
+              <span className="description">
+                Choose this for booking on behalf of a group or multiple people.
+              </span>
+              <span className="booking-option__go">
+                Continue{' '}
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
             </Link>
-            <p className="description">
-              Choose this for booking on behalf of a group or multiple people.
-            </p>
           </Col>
         </Row>
       </Container>
