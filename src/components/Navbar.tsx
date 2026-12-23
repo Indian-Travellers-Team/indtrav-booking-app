@@ -56,24 +56,29 @@ const Navbar: React.FC = () => {
   return (
     <BootstrapNavbar
       expand="lg"
-      className="navbar-custom fixed-top"
+      className="navbar-custom sticky-top"
       expanded={isExpanded}
+      onToggle={setIsExpanded}
     >
       <Container>
         <BootstrapNavbar.Brand as={Link} to="/" onClick={handleNavItemClick}>
           <img
             src="https://indiantraveller-cms-staticfiles.s3.amazonaws.com/tourism/img/logo.9325bd60d9bf.png"
-            alt="Logo"
-            height="30"
+            alt=""
+            height="36"
           />
-          Indian Travellers Team
+          <span className="brand-text">Indian Travellers Team</span>
         </BootstrapNavbar.Brand>
-        <BootstrapNavbar.Toggle
-          aria-controls="navbar-nav"
-          onClick={() => setIsExpanded(!isExpanded)}
-        />
+        <a
+          href="tel:+917531887472"
+          className="nav-call-pill d-lg-none"
+          aria-label="Call +91 7531887472"
+        >
+          <i className="fa-solid fa-phone" aria-hidden="true"></i>
+        </a>
+        <BootstrapNavbar.Toggle aria-controls="navbar-nav" />
         <BootstrapNavbar.Collapse id="navbar-nav">
-          <Nav className="ms-auto">
+          <Nav className="ms-auto align-items-lg-center">
             <Nav.Link as={Link} to="/" onClick={handleNavItemClick}>
               Home
             </Nav.Link>
@@ -119,11 +124,25 @@ const Navbar: React.FC = () => {
                 </NavDropdown.Item>
               ))}
             </NavDropdown>
+            <a
+              href="tel:+917531887472"
+              className="it-btn it-btn--accent it-btn--sm nav-call-cta d-none d-lg-inline-flex"
+            >
+              <i className="fa-solid fa-phone" aria-hidden="true"></i>
+              +91 75318 87472
+            </a>
             {/* Logout button and user email display */}
             {user && (
-              <div className="d-flex align-items-center">
-                <span className="me-2 text-white">{user.email}</span>
-                <Button variant="outline-light" onClick={handleLogout}>
+              <div className="nav-user d-flex align-items-center">
+                <span className="nav-user-email" title={user.email || ''}>
+                  <i className="fa-solid fa-circle-user" aria-hidden="true"></i>
+                  {user.email}
+                </span>
+                <Button
+                  variant="outline-secondary"
+                  size="sm"
+                  onClick={handleLogout}
+                >
                   Logout
                 </Button>
               </div>

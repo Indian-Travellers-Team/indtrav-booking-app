@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { fetchFeaturedPackages } from '../../api/packageTypeService';
 import type { PackageType } from '../../types/packageTypeTypes';
-import { Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { formatINR } from './PackageCard';
 import './styles/FeaturedPackages.css';
 
 const FeaturedPackages: React.FC = () => {
@@ -25,45 +25,72 @@ const FeaturedPackages: React.FC = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading Featured Packages...</div>;
+    return (
+      <div className="fp-box">
+        <div className="fp-title">Featured Packages</div>
+        <div className="fp-loading">Loading Featured Packages...</div>
+      </div>
+    );
   }
 
   if (featuredPackages.length === 0) {
-    return <p>No featured packages available at the moment.</p>;
+    return (
+      <div className="fp-box">
+        <p className="fp-loading">
+          No featured packages available at the moment.
+        </p>
+      </div>
+    );
   }
 
   return (
-    <div className="featured-packages-section">
-      <h4 className="title-with-underline">Featured Packages</h4>
-      <div className="featured-packages">
+    <div className="fp-box">
+      <h2 className="fp-title">Featured Packages</h2>
+      <ul className="fp-list">
         {featuredPackages.map((pkg) => (
-          <div key={pkg.id} className="package">
-            <img
-              src={pkg.image}
-              alt={pkg.name}
-              className="package-image"
-              loading="lazy"
-              decoding="async"
-            />
-            <h5>{pkg.name}</h5>
-            <p>
-              🚌 {pkg.days}D/{pkg.nights}N - 📍 {pkg.location}
-            </p>
-            <p>
-              {pkg.starting_price
-                ? `Starting from ₹${pkg.starting_price.toFixed(2)}`
-                : 'Contact for Pricing'}
-            </p>
-            <Button
-              as={Link as any}
-              to={`/packages/${pkg.slug}`}
-              variant="primary"
-            >
-              Check Now 🚀
-            </Button>
-          </div>
+          <li key={pkg.id}>
+            <Link to={`/packages/${pkg.slug}`} className="fp-item">
+              <img
+                src={pkg.image}
+                alt={pkg.name}
+                className="fp-thumb"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="fp-body">
+                <div className="fp-name">{pkg.name}</div>
+                <div className="fp-meta">
+                  <i className="fa-solid fa-clock" aria-hidden="true"></i>{' '}
+                  {pkg.days}D/{pkg.nights}N
+                  {pkg.location && (
+                    <>
+                      {' · '}
+                      <i
+                        className="fa-solid fa-location-dot"
+                        aria-hidden="true"
+                      ></i>{' '}
+                      {pkg.location}
+                    </>
+                  )}
+                </div>
+                <div className="fp-price">
+                  {pkg.starting_price ? (
+                    <>
+                      <span>Starting from</span> {formatINR(pkg.starting_price)}
+                    </>
+                  ) : (
+                    'Contact for Pricing'
+                  )}
+                </div>
+                <span className="fp-cta">
+                  Check Now
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </span>
+              </div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 };

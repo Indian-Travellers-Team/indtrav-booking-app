@@ -1,22 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Web site created using create-react-app" />
+    <meta name="theme-color" content="#4834d4" />
+    <meta
+      name="description"
+      content="Indian Travellers Team — group trips, treks and customised tour packages across India. See itineraries, prices and upcoming dates."
+    />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <title>React App</title>
+    <title>Indian Travellers Team — Mountain Trips &amp; Tour Packages</title>
+
+    <!-- Brand typeface (non-blocking; system font fallback in theme.css) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
 
     <!-- Warm up connections to the API and image/CDN origins -->
     <link rel="preconnect" href="%REACT_APP_API_URL%" crossorigin />
     <link rel="dns-prefetch" href="%REACT_APP_API_URL%" />
-    <link rel="preconnect" href="https://indiantravellersteam.s3.ap-south-1.amazonaws.com" />
-    <link rel="preconnect" href="https://indiantraveller-cms-staticfiles.s3.amazonaws.com" />
-    <link rel="dns-prefetch" href="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com" />
+    <link
+      rel="preconnect"
+      href="https://indiantravellersteam.s3.ap-south-1.amazonaws.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://indiantraveller-cms-staticfiles.s3.amazonaws.com"
+    />
+    <link
+      rel="dns-prefetch"
+      href="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com"
+    />
 
     <!--
       Bootstrap 5 and FontAwesome are bundled from npm (see src/index.tsx).
@@ -29,7 +51,7 @@
       rel="stylesheet"
       href="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com/chat-plugin.css"
       media="print"
-      onload="this.media='all'"
+      onload="this.media = 'all'"
     />
   </head>
 
@@ -41,13 +63,18 @@
     <div id="app"></div>
 
     <!-- Chat Plugin Script -->
-    <script async src="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com/chat-plugin.js"></script>
+    <script
+      async
+      src="https://chat-plugin-itt.s3.ap-south-1.amazonaws.com/chat-plugin.js"
+    ></script>
 
     <!-- WhatsApp Floating Button -->
     <a
       href="https://api.whatsapp.com/send?phone=7531887472&text=Hello team, I am contacting you regarding a trip."
       class="whatsapp-float"
       target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
     >
       <i class="fa-brands fa-whatsapp whatsapp-icon"></i>
     </a>
@@ -66,7 +93,9 @@
         border-radius: 50%;
         box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
         text-align: center;
-        transition: transform 0.3s ease, background-color 0.3s ease;
+        transition:
+          transform 0.3s ease,
+          background-color 0.3s ease;
       }
 
       .whatsapp-float:hover {

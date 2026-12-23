@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../store';
 import { fetchTripDetails } from '../../api/tripService';
 import TripDetails from './TripDetails';
+import BookingSteps from './BookingSteps';
 import UserInfoForm from './UserInfoForm';
 import './styles/BookingForm.css';
 import { useLocation } from 'react-router-dom'; // Import useLocation to get the current route
@@ -99,24 +100,11 @@ const BookingForm: React.FC = () => {
 
   return (
     <div className="mountain-theme-wrapper">
-      {/* Mountain silhouette header overlay */}
-      <div className="mountain-header-overlay">
-        <svg
-          preserveAspectRatio="none"
-          viewBox="0 0 1200 120"
-          className="mountain-svg"
-        >
-          <path d="M0,0 L0,120 L1200,120 L1200,0 L1110,60 L1020,0 L930,60 L840,0 L750,60 L660,0 L570,60 L480,0 L390,60 L300,0 L210,60 L120,0 L30,60 L0,0 Z"></path>
-        </svg>
-      </div>
-
       <div className="booking-container">
         <Container className="mountain-booking-form">
+          <BookingSteps current={2} />
           <div className="booking-header">
             <h2 className="booking-title">Book Your Adventure</h2>
-            <div className="mountain-divider">
-              <div className="mountain-peak"></div>
-            </div>
             <h4 className="booking-subtitle">
               Indian Travellers Team <span className="adventure-icon">🏔️</span>
             </h4>
@@ -133,17 +121,6 @@ const BookingForm: React.FC = () => {
             isMultipleBooking={isMultipleBooking}
           />
         </Container>
-      </div>
-
-      {/* Mountain-themed footer overlay */}
-      <div className="mountain-footer-overlay">
-        <svg
-          preserveAspectRatio="none"
-          viewBox="0 0 1200 120"
-          className="mountain-svg"
-        >
-          <path d="M0,0 L0,120 L1200,120 L1200,0 L1110,60 L1020,0 L930,60 L840,0 L750,60 L660,0 L570,60 L480,0 L390,60 L300,0 L210,60 L120,0 L30,60 L0,0 Z"></path>
-        </svg>
       </div>
     </div>
   );
