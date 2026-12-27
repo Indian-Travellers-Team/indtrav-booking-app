@@ -12,6 +12,7 @@ import { PersistGate } from 'redux-persist/integration/react';
 import store, { persistor } from './store';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Snowfall from './components/Snowfall';
 import Home from './components/Home';
 import { AuthProvider, useAuth } from './AuthContext';
 
@@ -99,6 +100,7 @@ const App: React.FC = () => {
               </Routes>
             </Suspense>
             <Footer />
+            <Snowfall />
           </Router>
         </AuthProvider>
       </PersistGate>

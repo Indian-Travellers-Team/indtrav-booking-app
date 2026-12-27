@@ -1271,6 +1271,10 @@
   flex-direction: column;
   gap: 16px;
 }
+/* Keep cards at full height so the capped sidebar scrolls instead of clipping them */
+.pd-aside__sticky > * {
+  flex-shrink: 0;
+}
 @media (min-width: 992px) and (min-height: 820px) {
   .pd-aside__sticky {
     position: sticky;

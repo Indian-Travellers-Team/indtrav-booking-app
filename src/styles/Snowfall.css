@@ -1,0 +1,51 @@
+/* Seasonal snowfall overlay (December to February) */
+
+/* Darker winter backdrop so the white flakes stand out */
+body.snow-season {
+  --it-canvas: #b9c7e0;
+  --bs-body-bg: #b9c7e0;
+  --it-muted: #454b61; /* keeps secondary text readable on the darker blue */
+  background-color: var(--it-canvas);
+}
+
+body.snow-season .mountain-theme-wrapper {
+  background: linear-gradient(to bottom, #b9c7e0, #a9bad8);
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* never block clicks */
+  z-index: 1500;
+}
+
+.snowfall__flake {
+  position: absolute;
+  top: -40px;
+  line-height: 1;
+  color: #fff;
+  /* Blue edge keeps flakes visible over white cards */
+  text-shadow: 0 0 4px rgba(70, 105, 190, 0.8);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(30px, 50vh, 0) rotate(180deg);
+  }
+  to {
+    transform: translate3d(0, calc(100vh + 60px), 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
