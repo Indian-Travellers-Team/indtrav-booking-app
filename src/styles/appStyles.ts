@@ -5,6 +5,7 @@
 import './Navbar.css';
 import './Footer.css';
 import './Home.css';
+import './Snowfall.css';
 import '../components/Package/styles/CostingComponent.css';
 import '../components/Package/styles/ItineraryComponent.css';
 import '../components/Package/styles/PackageDetail.css';

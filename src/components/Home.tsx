@@ -201,12 +201,6 @@ const Home: React.FC = () => {
           >
             <div className="it-section-head">
               <div>
-                {section.packages.length > 0 && (
-                  <span className="it-eyebrow">
-                    {section.packages.length}{' '}
-                    {section.packages.length === 1 ? 'trip' : 'trips'}
-                  </span>
-                )}
                 <h2 className="it-section-title">{section.title}</h2>
               </div>
               <Link
