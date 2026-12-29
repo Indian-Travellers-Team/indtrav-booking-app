@@ -33,6 +33,7 @@ const NotFound = lazy(() => import('./components/NotFound'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
 const RefundPolicy = lazy(() => import('./components/RefundPolicy'));
 const Terms = lazy(() => import('./components/Terms'));
+const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 
 // Warm the most likely next-page chunks once the browser is idle, so clicking
 // a package card doesn't wait on a chunk download.
@@ -76,6 +77,11 @@ const App: React.FC = () => {
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/refund-policy" element={<RefundPolicy />} />
                 <Route path="/terms" element={<Terms />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route
+                  path="/privacy"
+                  element={<Navigate to="/privacy-policy" replace />}
+                />
                 <Route path="/blogs" element={<BlogList />} />
                 <Route path="/blogs/:slug" element={<BlogDetailPage />} />
                 <Route path="/packages/:slug" element={<PackageDetailPage />} />
