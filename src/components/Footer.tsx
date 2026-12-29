@@ -72,6 +72,9 @@ const Footer: React.FC = () => {
             <Link to="/refund-policy" className="footer-item">
               Refund Policy
             </Link>
+            <Link to="/privacy-policy" className="footer-item">
+              Privacy Policy
+            </Link>
           </nav>
 
           <div className="footer-column">
