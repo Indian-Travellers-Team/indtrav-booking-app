@@ -36,9 +36,9 @@ const PrivacyPolicy: React.FC = () => {
           the trip you book.
         </li>
         <li>
-          <strong>Enquiries and callbacks:</strong> your name, mobile number and
-          any message you send us through the callback form, phone, email,
-          WhatsApp, Instagram or Facebook Messenger.
+          <strong>Enquiries and quote requests:</strong> your name, mobile
+          number and any message you send us through the quote form, phone,
+          email, WhatsApp, Instagram or Facebook Messenger.
         </li>
         <li>
           <strong>Payment confirmation:</strong> payment screenshots, the
@@ -56,7 +56,8 @@ const PrivacyPolicy: React.FC = () => {
         </li>
         <li>
           Data stored in your browser (local storage and cookies) to keep you
-          signed in and to remember your booking progress.
+          signed in, remember your booking progress and whether you have seen
+          the first-visit quote prompt.
         </li>
       </ul>
 

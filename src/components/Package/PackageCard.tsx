@@ -15,7 +15,7 @@ interface PackageCardProps {
 
 /**
  * Package card used on Home and listing pages. Same three actions as before
- * (Explore / Call Now / Request Callback); layout follows the common
+ * (Explore / Call Now / Get Quote); layout follows the common
  * travel-marketplace pattern: photo first, location chip, duration, then a
  * clear "starting from" price right above the actions.
  */
@@ -70,7 +70,16 @@ const PackageCard: React.FC<PackageCardProps> = ({
       </div>
 
       <div className="it-card__actions">
-        <Link to={to} className="it-btn it-btn--accent">
+        <button
+          type="button"
+          className="it-btn it-btn--accent"
+          aria-label={`Get a quote for ${pkg.name}`}
+          onClick={() => onRequestCallback(pkg)}
+        >
+          <i className="fa-solid fa-headset" aria-hidden="true"></i>
+          Get Quote
+        </button>
+        <Link to={to} className="it-btn it-btn--outline it-btn--sm">
           Explore
         </Link>
         <a
@@ -80,15 +89,6 @@ const PackageCard: React.FC<PackageCardProps> = ({
           <i className="fa-solid fa-phone" aria-hidden="true"></i>
           Call Now
         </a>
-        <button
-          type="button"
-          className="it-btn it-btn--outline it-btn--sm"
-          aria-label={`Request a callback about ${pkg.name}`}
-          onClick={() => onRequestCallback(pkg)}
-        >
-          <i className="fa-solid fa-headset" aria-hidden="true"></i>
-          Callback
-        </button>
       </div>
     </div>
   </article>

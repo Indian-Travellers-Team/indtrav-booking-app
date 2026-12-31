@@ -213,7 +213,9 @@ const Home: React.FC = () => {
             </div>
 
             {section.packages.length > 0 ? (
-              <div className="it-grid">
+              <div
+                className={`it-grid${section.packages.length > 1 ? ' home-package-grid' : ''}`}
+              >
                 {section.packages.map((pkg: Package) => (
                   <PackageCard
                     key={pkg.id}

@@ -1,0 +1,30 @@
+.quote-modal__highlights {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--it-line);
+}
+
+.quote-modal__highlights > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--it-muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.quote-modal__highlights i {
+  color: var(--it-primary);
+  font-size: 1rem;
+}
+
+.quote-modal__error {
+  margin: 16px 0 0;
+  color: #b42318;
+}

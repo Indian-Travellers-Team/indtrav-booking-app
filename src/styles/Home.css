@@ -749,6 +749,24 @@ body {
   scroll-margin-top: calc(var(--it-nav-h) + 12px);
 }
 
+@media (max-width: 767px) {
+  .home-page .home-package-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    padding: 4px 2px 12px;
+  }
+
+  .home-page .home-package-grid .it-card {
+    scroll-snap-align: start;
+  }
+}
+
 /* Testimonial */
 .home-testimonial {
   padding-bottom: 72px;
