@@ -40,3 +40,13 @@ export interface HomeResponse {
   banner_list: Banner[];
   testimonials: any[];
 }
+
+export interface SearchResult extends Package {
+  match: 'exact' | 'related';
+}
+
+export interface SearchResponse {
+  query: string;
+  results: SearchResult[];
+  source: 'ai' | 'fallback' | 'none';
+}

@@ -563,7 +563,6 @@ body {
 .home-hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   padding: 48px 0 88px;
   background:
     radial-gradient(
@@ -587,6 +586,8 @@ body {
 }
 
 .home-hero__copy {
+  position: relative;
+  z-index: 5;
   color: #fff;
 }
 
