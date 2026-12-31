@@ -773,6 +773,62 @@ body {
   .home-page .home-package-grid .it-card {
     scroll-snap-align: start;
   }
+
+  /* Compact cards so several package types fit on one mobile screen */
+  .home-page .home-package-grid {
+    grid-auto-columns: 72%;
+    gap: 12px;
+  }
+  .home-page .home-package-grid .it-card__media {
+    aspect-ratio: 16 / 10;
+  }
+  .home-page .home-package-grid .it-card__media .it-chip {
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .home-page .home-package-grid .it-card__body {
+    padding: 10px 12px 12px;
+  }
+  .home-page .home-package-grid .it-card__meta {
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+  }
+  .home-page .home-package-grid .it-card__title {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+  .home-page .home-package-grid .it-price {
+    margin-bottom: 10px;
+  }
+  .home-page .home-package-grid .it-price__label {
+    font-size: 0.68rem;
+  }
+  .home-page .home-package-grid .it-price__value {
+    font-size: 1.1rem;
+  }
+  .home-page .home-package-grid .it-card__actions {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 6px;
+  }
+  .home-page .home-package-grid .it-card__actions .it-btn--accent {
+    grid-column: auto;
+  }
+  .home-page .home-package-grid .it-card__actions .it-btn {
+    padding: 8px 4px;
+    font-size: 0.78rem;
+    min-height: 36px;
+    white-space: nowrap;
+    justify-content: center;
+  }
+  .home-page .home-package-grid .it-card__actions .it-btn i {
+    display: none;
+  }
+  .home-page .package-section.it-section {
+    padding-top: 24px;
+    padding-bottom: 0;
+  }
 }
 
 /* Testimonial */
