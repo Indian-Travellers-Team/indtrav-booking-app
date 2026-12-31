@@ -93,7 +93,6 @@ const Home: React.FC = () => {
               <p className="home-hero__sub">
                 Experience the thrill of adventure with Indian Travellers Team
               </p>
-              <PackageSearch />
               <div className="home-hero__ctas">
                 <a href="#trips" className="it-btn it-btn--accent">
                   Explore trips
@@ -156,6 +155,9 @@ const Home: React.FC = () => {
                 })}
               </Carousel>
             </div>
+          </div>
+          <div className="home-hero__search">
+            <PackageSearch />
           </div>
         </Container>
       </section>

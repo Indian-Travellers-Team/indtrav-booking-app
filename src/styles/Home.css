@@ -563,7 +563,8 @@ body {
 .home-hero {
   position: relative;
   isolation: isolate;
-  padding: 48px 0 88px;
+  z-index: 10;
+  padding: 48px 0 56px;
   background:
     radial-gradient(
       900px 420px at 85% 10%,
@@ -589,6 +590,12 @@ body {
   position: relative;
   z-index: 5;
   color: #fff;
+}
+
+.home-hero__search {
+  position: relative;
+  z-index: 10;
+  margin-top: 32px;
 }
 
 .home-hero__media {
@@ -687,11 +694,11 @@ body {
   width: 12%;
 }
 
-/* Trust strip overlaps the bottom of the hero */
+/* Trust strip sits below the hero (search dropdown opens over it) */
 .home-trust {
   position: relative;
   z-index: 3;
-  margin-top: -44px;
+  margin-top: 24px;
 }
 
 .home-empty {
@@ -766,6 +773,62 @@ body {
   .home-page .home-package-grid .it-card {
     scroll-snap-align: start;
   }
+
+  /* Compact cards so several package types fit on one mobile screen */
+  .home-page .home-package-grid {
+    grid-auto-columns: 72%;
+    gap: 12px;
+  }
+  .home-page .home-package-grid .it-card__media {
+    aspect-ratio: 16 / 10;
+  }
+  .home-page .home-package-grid .it-card__media .it-chip {
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .home-page .home-package-grid .it-card__body {
+    padding: 10px 12px 12px;
+  }
+  .home-page .home-package-grid .it-card__meta {
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+  }
+  .home-page .home-package-grid .it-card__title {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+  .home-page .home-package-grid .it-price {
+    margin-bottom: 10px;
+  }
+  .home-page .home-package-grid .it-price__label {
+    font-size: 0.68rem;
+  }
+  .home-page .home-package-grid .it-price__value {
+    font-size: 1.1rem;
+  }
+  .home-page .home-package-grid .it-card__actions {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 6px;
+  }
+  .home-page .home-package-grid .it-card__actions .it-btn--accent {
+    grid-column: auto;
+  }
+  .home-page .home-package-grid .it-card__actions .it-btn {
+    padding: 8px 4px;
+    font-size: 0.78rem;
+    min-height: 36px;
+    white-space: nowrap;
+    justify-content: center;
+  }
+  .home-page .home-package-grid .it-card__actions .it-btn i {
+    display: none;
+  }
+  .home-page .package-section.it-section {
+    padding-top: 24px;
+    padding-bottom: 0;
+  }
 }
 
 /* Testimonial */
@@ -822,7 +885,7 @@ body {
 
 @media (max-width: 575px) {
   .home-hero {
-    padding: 28px 0 72px;
+    padding: 28px 0 40px;
   }
   .home-hero__ctas .it-btn {
     flex: 1 1 100%;
@@ -832,7 +895,7 @@ body {
     display: none;
   }
   .home-trust {
-    margin-top: -32px;
+    margin-top: 16px;
   }
   .it-section {
     padding-top: 40px;
@@ -845,6 +908,7 @@ body {
 /* Legacy rules pushed the banner below the old fixed navbar */
 #bannerIndicators.home-hero {
   margin: 0 !important;
+  overflow: visible;
   border-radius: 0;
   box-shadow: none;
 }

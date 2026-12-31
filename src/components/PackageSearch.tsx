@@ -2,11 +2,43 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { searchPackages } from '../api/searchService';
+import { fetchFeaturedPackages } from '../api/packageTypeService';
 import type { SearchResult } from '../types/packageTypes';
 import '../styles/PackageSearch.css';
 
 const MIN_CHARS = 2;
 const DEBOUNCE_MS = 350;
+const HINTS = ['Kasol', 'Kedarkantha', 'Spiti Valley', 'Ladakh', 'Manali'];
+
+// Types and erases each destination name inside the placeholder.
+const useTypewriter = (words: string[], paused: boolean) => {
+  const [text, setText] = useState('');
+  useEffect(() => {
+    if (paused) return;
+    let w = 0;
+    let c = 0;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const word = words[w];
+      c += deleting ? -1 : 1;
+      setText(word.slice(0, c));
+      let delay = deleting ? 40 : 90;
+      if (!deleting && c === word.length) {
+        deleting = true;
+        delay = 1400;
+      } else if (deleting && c === 0) {
+        deleting = false;
+        w = (w + 1) % words.length;
+        delay = 300;
+      }
+      timer = setTimeout(tick, delay);
+    };
+    timer = setTimeout(tick, 400);
+    return () => clearTimeout(timer);
+  }, [words, paused]);
+  return text;
+};
 
 const PackageSearch: React.FC = () => {
   const navigate = useNavigate();
@@ -16,7 +48,16 @@ const PackageSearch: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [searched, setSearched] = useState(false);
   const [active, setActive] = useState(-1);
+  const [trending, setTrending] = useState<SearchResult[]>([]);
   const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fetchFeaturedPackages()
+      .then((d) =>
+        setTrending(d.map((p) => ({ ...p, match: 'exact' as const }))),
+      )
+      .catch(() => setTrending([]));
+  }, []);
 
   useEffect(() => {
     const q = query.trim();
@@ -58,6 +99,10 @@ const PackageSearch: React.FC = () => {
     return () => document.removeEventListener('mousedown', onClick);
   }, []);
 
+  const isQuery = query.trim().length >= MIN_CHARS;
+  const typed = useTypewriter(HINTS, query.length > 0);
+  const list = isQuery ? results : trending;
+
   const go = (r: SearchResult) => {
     setOpen(false);
     navigate(`/packages/${r.slug}/`);
@@ -66,19 +111,19 @@ const PackageSearch: React.FC = () => {
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActive((i) => Math.min(i + 1, results.length - 1));
+      setActive((i) => Math.min(i + 1, list.length - 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
     } else if (e.key === 'Enter') {
-      const target = results[active >= 0 ? active : 0];
+      const target = list[active >= 0 ? active : 0];
       if (target) go(target);
     } else if (e.key === 'Escape') {
       setOpen(false);
     }
   };
 
-  const showPanel = open && query.trim().length >= MIN_CHARS;
+  const showPanel = open && (isQuery || trending.length > 0);
 
   return (
     <div className="pkg-search" ref={wrapRef}>
@@ -87,10 +132,11 @@ const PackageSearch: React.FC = () => {
         <input
           type="search"
           className="pkg-search__input"
-          placeholder="Search trips, e.g. Kasol, Kedarkantha, Spiti…"
+          placeholder={`Search trips, e.g. ${typed}`}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setActive(-1);
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
@@ -106,20 +152,27 @@ const PackageSearch: React.FC = () => {
 
       {showPanel && (
         <ul className="pkg-search__panel" id="pkg-search-list" role="listbox">
-          {loading && results.length === 0 && (
+          {!isQuery && (
+            <li className="pkg-search__heading" role="presentation">
+              <i className="fa-solid fa-fire" aria-hidden="true"></i> Trending
+              packages
+            </li>
+          )}
+          {isQuery && loading && results.length === 0 && (
             <li className="pkg-search__note">Searching…</li>
           )}
-          {!loading && searched && results.length === 0 && (
+          {isQuery && !loading && searched && results.length === 0 && (
             <li className="pkg-search__note">
               No trips found for “{query.trim()}”. Try another destination.
             </li>
           )}
-          {results.map((r, i) => (
+          {list.map((r, i) => (
             <li
               key={r.id}
               role="option"
               aria-selected={i === active}
               className={`pkg-search__item${i === active ? ' is-active' : ''}`}
+              style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}
               onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => go(r)}
