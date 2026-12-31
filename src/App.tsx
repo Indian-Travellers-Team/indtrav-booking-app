@@ -14,6 +14,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Snowfall from './components/Snowfall';
 import Home from './components/Home';
+import FirstVisitQuote from './components/FirstVisitQuote';
 import { AuthProvider, useAuth } from './AuthContext';
 
 // Route-level code splitting: only the landing page ships in the main bundle.
@@ -107,6 +108,7 @@ const App: React.FC = () => {
             </Suspense>
             <Footer />
             <Snowfall />
+            <FirstVisitQuote />
           </Router>
         </AuthProvider>
       </PersistGate>
