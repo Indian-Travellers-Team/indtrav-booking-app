@@ -829,7 +829,7 @@ body {
 
 @media (max-width: 575px) {
   .home-hero {
-    padding: 28px 0 72px;
+    padding: 28px 0 40px;
   }
   .home-hero__ctas .it-btn {
     flex: 1 1 100%;
