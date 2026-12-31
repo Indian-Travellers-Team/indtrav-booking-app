@@ -563,6 +563,7 @@ body {
 .home-hero {
   position: relative;
   isolation: isolate;
+  z-index: 10;
   padding: 48px 0 88px;
   background:
     radial-gradient(
@@ -589,6 +590,12 @@ body {
   position: relative;
   z-index: 5;
   color: #fff;
+}
+
+.home-hero__search {
+  position: relative;
+  z-index: 10;
+  margin-top: 32px;
 }
 
 .home-hero__media {
