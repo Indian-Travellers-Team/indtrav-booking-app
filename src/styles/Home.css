@@ -852,6 +852,7 @@ body {
 /* Legacy rules pushed the banner below the old fixed navbar */
 #bannerIndicators.home-hero {
   margin: 0 !important;
+  overflow: visible;
   border-radius: 0;
   box-shadow: none;
 }
