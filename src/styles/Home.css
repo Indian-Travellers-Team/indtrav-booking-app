@@ -564,7 +564,7 @@ body {
   position: relative;
   isolation: isolate;
   z-index: 10;
-  padding: 48px 0 88px;
+  padding: 48px 0 56px;
   background:
     radial-gradient(
       900px 420px at 85% 10%,
@@ -694,11 +694,11 @@ body {
   width: 12%;
 }
 
-/* Trust strip overlaps the bottom of the hero */
+/* Trust strip sits below the hero (search dropdown opens over it) */
 .home-trust {
   position: relative;
   z-index: 3;
-  margin-top: -44px;
+  margin-top: 24px;
 }
 
 .home-empty {
@@ -839,7 +839,7 @@ body {
     display: none;
   }
   .home-trust {
-    margin-top: -32px;
+    margin-top: 16px;
   }
   .it-section {
     padding-top: 40px;
