@@ -6,6 +6,7 @@ import { HomeResponse, Section, Package } from '../types/packageTypes';
 import CallbackModal from './CallbackModal';
 import PackageSearch from './PackageSearch';
 import PackageCard from './Package/PackageCard';
+import ReviewsSection from './Reviews/ReviewsSection';
 import '../styles/Home.css';
 
 const sectionId = (title: string, index: number) =>
@@ -241,6 +242,8 @@ const Home: React.FC = () => {
             )}
           </section>
         ))}
+
+        <ReviewsSection />
 
         {/* Testimonial */}
         <section className="it-section home-testimonial">
