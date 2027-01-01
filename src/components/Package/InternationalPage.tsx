@@ -6,13 +6,18 @@ import {
   fetchCountryDetail,
   fetchDestinations,
 } from '../../api/countryService';
-import { fetchFeaturedPackages } from '../../api/packageTypeService';
 import type {
   CountryDetail,
   CountrySummary,
   Destination,
 } from '../../types/countryTypes';
-import type { Package } from '../../types/packageTypes';
+import type {
+  DurationId,
+  Package,
+  PackageMin,
+  SortId,
+} from '../../types/packageTypes';
+import { usePagedPackages } from '../../hooks/usePagedPackages';
 import PackageCard, { formatINR } from './PackageCard';
 import CallbackModal from '../CallbackModal';
 import { hue } from '../../utils/hue';
@@ -29,7 +34,6 @@ const DURATIONS = [
   { id: 'mid', label: '6–8 days', test: (d: number) => d >= 6 && d <= 8 },
   { id: 'long', label: '9+ days', test: (d: number) => d >= 9 },
 ] as const;
-type DurationId = (typeof DURATIONS)[number]['id'];
 
 const SORTS = [
   { id: 'recommended', label: 'Recommended' },
@@ -37,7 +41,6 @@ const SORTS = [
   { id: 'days-asc', label: 'Duration: shortest first' },
   { id: 'days-desc', label: 'Duration: longest first' },
 ] as const;
-type SortId = (typeof SORTS)[number]['id'];
 
 const STEPS = [
   {
@@ -57,18 +60,9 @@ const STEPS = [
   },
 ];
 
-const dayRange = (days: number[]) => {
-  if (!days.length) return null;
-  const lo = Math.min(...days);
-  const hi = Math.max(...days);
+const dayRange = (lo?: number | null, hi?: number | null) => {
+  if (!lo || !hi) return null;
   return lo === hi ? `${lo} days` : `${lo}–${hi} days`;
-};
-
-const lowestPrice = (packages: Package[]) => {
-  const prices = packages
-    .map((p) => Number(p.starting_price))
-    .filter((p) => p > 0);
-  return prices.length ? Math.min(...prices) : null;
 };
 
 const sortPackages = (packages: Package[], sort: SortId) => {
@@ -94,11 +88,28 @@ const InternationalPage: React.FC = () => {
   const [countries, setCountries] = useState<CountrySummary[]>([]);
   const [tiles, setTiles] = useState<Destination[]>([]);
   const [country, setCountry] = useState<CountryDetail | null>(null);
-  const [packages, setPackages] = useState<Package[] | null>(null);
+  // Country pages only: a country's trips arrive together with its details.
+  const [countryPackages, setPackages] = useState<Package[] | null>(null);
   const [missing, setMissing] = useState(false);
   const [duration, setDuration] = useState<DurationId>('all');
   const [sort, setSort] = useState<SortId>('recommended');
-  const [quote, setQuote] = useState<Package[] | null>(null);
+  const [quote, setQuote] = useState<PackageMin[] | null>(null);
+  const [shownSlug, setShownSlug] = useState(countrySlug);
+
+  // Reset during render, so the overview is never requested with old filters.
+  if (shownSlug !== countrySlug) {
+    setShownSlug(countrySlug);
+    setDuration('all');
+    setSort('recommended');
+  }
+
+  // The overview of all trips abroad is loaded a page at a time.
+  const overview = usePagedPackages(
+    'international',
+    duration,
+    sort,
+    !countrySlug,
+  );
 
   useEffect(() => {
     fetchCountries()
@@ -118,25 +129,20 @@ const InternationalPage: React.FC = () => {
     setPackages(null);
     setCountry(null);
     setMissing(false);
-    setDuration('all');
-    setSort('recommended');
+    if (!countrySlug) return;
 
-    const load = countrySlug
-      ? fetchCountryDetail(countrySlug).then((detail) => {
-          if (cancelled) return;
-          setCountry(detail);
-          setPackages(detail.packages);
-        })
-      : fetchFeaturedPackages('international').then(
-          (data) => !cancelled && setPackages(data as unknown as Package[]),
-        );
-
-    load.catch((error) => {
-      if (cancelled) return;
-      if (error?.response?.status === 404) setMissing(true);
-      else console.error('Error fetching international packages:', error);
-      setPackages([]);
-    });
+    fetchCountryDetail(countrySlug)
+      .then((detail) => {
+        if (cancelled) return;
+        setCountry(detail);
+        setPackages(detail.packages);
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        if (error?.response?.status === 404) setMissing(true);
+        else console.error('Error fetching international packages:', error);
+        setPackages([]);
+      });
     return () => {
       cancelled = true;
     };
@@ -152,20 +158,13 @@ const InternationalPage: React.FC = () => {
     document.title = `${title} | Indian Travellers Team`;
   }, [title]);
 
-  const buckets = useMemo(
-    () =>
-      DURATIONS.filter(
-        (d) => d.id === 'all' || (packages ?? []).some((p) => d.test(p.days)),
-      ),
-    [packages],
-  );
-  const shown = useMemo(() => {
+  const countryShown = useMemo(() => {
     const test = DURATIONS.find((d) => d.id === duration)!.test;
     return sortPackages(
-      (packages ?? []).filter((p) => test(p.days)),
+      (countryPackages ?? []).filter((p) => test(p.days)),
       sort,
     );
-  }, [packages, duration, sort]);
+  }, [countryPackages, duration, sort]);
 
   if (missing) {
     return (
@@ -182,9 +181,31 @@ const InternationalPage: React.FC = () => {
     );
   }
 
-  const list = packages ?? [];
-  const fromPrice = country ? country.starting_price : lowestPrice(list);
-  const lengths = dayRange(list.map((p) => p.days));
+  const { summary } = overview;
+  const list = countryPackages ?? [];
+  // Whether the facts about the whole listing are known yet.
+  const ready = countrySlug ? !!countryPackages : !!summary;
+  // Whether the grid is still waiting for its first cards.
+  const loading = countrySlug ? !countryPackages : overview.loading;
+  const shown = countrySlug ? countryShown : overview.items;
+  const total = countrySlug ? list.length : (summary?.total ?? 0);
+  const matching = countrySlug ? countryShown.length : overview.count;
+  const quoteOptions: PackageMin[] = countrySlug
+    ? list
+    : (summary?.options ?? []);
+  const buckets = DURATIONS.filter(
+    (d) =>
+      d.id === 'all' ||
+      (countrySlug
+        ? list.some((p) => d.test(p.days))
+        : summary?.durations.includes(d.id)),
+  );
+  const fromPrice = countrySlug
+    ? country?.starting_price
+    : summary?.starting_price;
+  const lengths = countrySlug
+    ? country && dayRange(country.min_days, country.max_days)
+    : dayRange(summary?.min_days, summary?.max_days);
   const facts: Fact[] = [
     {
       icon: 'fa-suitcase-rolling',
@@ -280,8 +301,8 @@ const InternationalPage: React.FC = () => {
               <button
                 type="button"
                 className="it-btn it-btn--accent"
-                disabled={!list.length}
-                onClick={() => setQuote(list)}
+                disabled={!quoteOptions.length}
+                onClick={() => setQuote(quoteOptions)}
               >
                 <i className="fa-solid fa-headset" aria-hidden="true"></i>
                 Get a free quote
@@ -310,7 +331,7 @@ const InternationalPage: React.FC = () => {
               </span>
               <div>
                 <dt>{f.label}</dt>
-                <dd>{packages ? f.value : '…'}</dd>
+                <dd>{ready ? f.value : '…'}</dd>
               </div>
             </div>
           ))}
@@ -406,15 +427,15 @@ const InternationalPage: React.FC = () => {
               <h2 id="cp-trips" className="it-section-title">
                 {countrySlug ? `${name ?? ''} itineraries` : 'All trips abroad'}
               </h2>
-              {packages && (
+              {!loading && ready && (
                 <span className="cp-toolbar__count">
-                  {shown.length === list.length
-                    ? `${list.length} ${list.length === 1 ? 'trip' : 'trips'}`
-                    : `${shown.length} of ${list.length} trips`}
+                  {matching === total
+                    ? `${total} ${total === 1 ? 'trip' : 'trips'}`
+                    : `${matching} of ${total} trips`}
                 </span>
               )}
             </div>
-            {list.length > 1 && (
+            {total > 1 && (
               <div className="cp-toolbar__controls">
                 {buckets.length > 2 && (
                   <div className="cp-seg" role="group" aria-label="Trip length">
@@ -452,23 +473,54 @@ const InternationalPage: React.FC = () => {
             )}
           </div>
 
-          {!packages ? (
+          {loading ? (
             <div className="mountain-loading">
               <div className="mountain-shape"></div>
               <div className="loading-text">Loading your adventures...</div>
             </div>
           ) : shown.length ? (
-            <div className="it-grid pl-grid cp-grid">
-              {shown.map((pkg) => (
-                <PackageCard
-                  key={pkg.id}
-                  pkg={pkg}
-                  to={`/packages/${pkg.slug}`}
-                  onRequestCallback={(p) => setQuote([p])}
-                />
-              ))}
+            <>
+              <div className="it-grid pl-grid cp-grid">
+                {shown.map((pkg) => (
+                  <PackageCard
+                    key={pkg.id}
+                    pkg={pkg}
+                    to={`/packages/${pkg.slug}`}
+                    onRequestCallback={(p) => setQuote([p])}
+                  />
+                ))}
+              </div>
+              {!countrySlug && overview.hasMore && (
+                <div className="cp-more">
+                  {overview.failed && (
+                    <p role="alert">Could not load more trips.</p>
+                  )}
+                  <button
+                    type="button"
+                    className="it-btn it-btn--primary"
+                    disabled={overview.loadingMore}
+                    onClick={overview.loadMore}
+                  >
+                    {overview.loadingMore ? 'Loading…' : 'Load more trips'}
+                  </button>
+                  <span className="cp-toolbar__count" aria-live="polite">
+                    Showing {shown.length} of {matching}
+                  </span>
+                </div>
+              )}
+            </>
+          ) : !countrySlug && overview.failed && summary ? (
+            <div className="pl-empty">
+              Could not load these trips.{' '}
+              <button
+                type="button"
+                className="cp-link"
+                onClick={overview.retry}
+              >
+                Try again
+              </button>
             </div>
-          ) : list.length ? (
+          ) : total ? (
             <div className="pl-empty">
               No trips of that length.{' '}
               <button
@@ -476,7 +528,7 @@ const InternationalPage: React.FC = () => {
                 className="cp-link"
                 onClick={() => setDuration('all')}
               >
-                Show all {list.length} trips
+                Show all {total} trips
               </button>
             </div>
           ) : (
