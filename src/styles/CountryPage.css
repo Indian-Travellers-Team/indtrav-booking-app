@@ -595,3 +595,12 @@
     gap: 10px;
   }
 }
+
+/* Load more, under the paged grid of all trips */
+.cp-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}

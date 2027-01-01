@@ -56,3 +56,29 @@ export interface SearchResponse {
   results: SearchResult[];
   source: 'ai' | 'fallback' | 'none';
 }
+
+export type DurationId = 'all' | 'short' | 'mid' | 'long';
+export type SortId = 'recommended' | 'price' | 'days-asc' | 'days-desc';
+
+/** Facts about a whole listing, whichever of its pages have been loaded. */
+export interface ListingSummary {
+  total: number;
+  starting_price: number | null;
+  min_days: number | null;
+  max_days: number | null;
+  /** Trip length buckets that have at least one package. */
+  durations: DurationId[];
+  /** Every package, for the quote form's dropdown. */
+  options: PackageMin[];
+}
+
+/** GET /api/v1/web/packages/type/<slug>/?page=N */
+export interface PackagePage {
+  /** Packages matching the duration filter, across all pages. */
+  count: number;
+  page: number;
+  page_size: number;
+  has_more: boolean;
+  results: Package[];
+  summary: ListingSummary;
+}
