@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { fetchDestinations } from '../api/countryService';
 import type { Destination } from '../types/countryTypes';
 import { formatINR } from './Package/PackageCard';
+import { hue } from '../utils/hue';
 import '../styles/DestinationExplorer.css';
 
 const FILTERS = [
@@ -12,10 +13,6 @@ const FILTERS = [
 ] as const;
 
 type Filter = (typeof FILTERS)[number]['id'];
-
-// A stable colour per destination for tiles that have no photo yet.
-const hue = (name: string) =>
-  Array.from(name).reduce((sum, ch) => sum * 31 + ch.charCodeAt(0), 7) % 360;
 
 const DestinationExplorer: React.FC = () => {
   const [destinations, setDestinations] = useState<Destination[]>([]);

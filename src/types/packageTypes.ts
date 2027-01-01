@@ -23,6 +23,8 @@ export interface Package {
   days: number;
   nights: number;
   starting_price: number | null;
+  /** A few short highlight names; only sent on country pages. */
+  highlights?: string[];
 }
 
 export interface Section {

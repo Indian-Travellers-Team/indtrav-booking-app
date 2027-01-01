@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import type { Package } from '../../types/packageTypes';
 import { placeLabel } from '../../utils/place';
-import placeholder from '../../assets/package-placeholder.svg';
+import { hue } from '../../utils/hue';
 
 export const formatINR = (value: number) =>
   `₹${value.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
@@ -28,13 +28,29 @@ const PackageCard: React.FC<PackageCardProps> = ({
   imageLoading = 'lazy',
 }) => (
   <article className="it-card">
-    <Link to={to} className="it-card__media" aria-label={pkg.name}>
-      <img
-        src={pkg.image || placeholder}
-        alt={pkg.name}
-        loading={imageLoading}
-        decoding="async"
-      />
+    <Link
+      to={to}
+      className={`it-card__media${pkg.image ? '' : ' it-card__media--art'}`}
+      aria-label={pkg.name}
+      style={
+        pkg.image
+          ? undefined
+          : ({ '--dest-hue': hue(pkg.name) } as React.CSSProperties)
+      }
+    >
+      {pkg.image ? (
+        <img
+          src={pkg.image}
+          alt={pkg.name}
+          loading={imageLoading}
+          decoding="async"
+        />
+      ) : (
+        // No photo yet: a colour drawn from the destination, not a grey box.
+        <span className="it-card__art" aria-hidden="true">
+          <i className="fa-solid fa-earth-asia"></i>
+        </span>
+      )}
       {placeLabel(pkg) && (
         <span className="it-chip">
           <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -51,6 +67,17 @@ const PackageCard: React.FC<PackageCardProps> = ({
       <h3 className="it-card__title">
         <Link to={to}>{pkg.name}</Link>
       </h3>
+
+      {!!pkg.highlights?.length && (
+        <ul className="it-card__highlights" aria-label="Highlights">
+          {pkg.highlights.map((h) => (
+            <li key={h}>
+              <i className="fa-solid fa-check" aria-hidden="true"></i>
+              {h}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="it-price">
         {pkg.starting_price ? (
