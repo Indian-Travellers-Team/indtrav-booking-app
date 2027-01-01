@@ -9,6 +9,8 @@ import { formatINR } from './PackageCard';
 import type { PackageDetail } from '../../types/packageDetailTypes';
 import type { UpcomingTrip } from '../../types/upcomingTripTypes';
 import { Container } from 'react-bootstrap';
+import { placeLabel } from '../../utils/place';
+import placeholder from '../../assets/package-placeholder.svg';
 import './styles/PackageDetail.css';
 
 const TABS = [
@@ -133,7 +135,7 @@ const PackageDetailPage: React.FC = () => {
         {/* Hero */}
         <header className="pd-hero">
           <img
-            src={packageDetail.image}
+            src={packageDetail.image || placeholder}
             alt={packageDetail.name}
             className="pd-hero__img"
             fetchPriority="high"
@@ -145,13 +147,13 @@ const PackageDetailPage: React.FC = () => {
                 <i className="fa-solid fa-clock" aria-hidden="true"></i>
                 {packageDetail.days}D/{packageDetail.nights}N
               </span>
-              {packageDetail.location && (
+              {placeLabel(packageDetail) && (
                 <span className="it-chip">
                   <i
                     className="fa-solid fa-location-dot"
                     aria-hidden="true"
                   ></i>
-                  {packageDetail.location}
+                  {placeLabel(packageDetail)}
                 </span>
               )}
             </div>
@@ -178,7 +180,7 @@ const PackageDetailPage: React.FC = () => {
             </span>
             <div>
               <div className="pd-fact__label">Location</div>
-              <div className="pd-fact__value">{packageDetail.location}</div>
+              <div className="pd-fact__value">{placeLabel(packageDetail)}</div>
             </div>
           </div>
           <div className="pd-fact">

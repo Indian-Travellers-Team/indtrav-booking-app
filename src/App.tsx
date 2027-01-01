@@ -22,6 +22,9 @@ const PackageDetailPage = lazy(
   () => import('./components/Package/PackageDetail'),
 );
 const PackageList = lazy(() => import('./components/Package/PackageList'));
+const InternationalPage = lazy(
+  () => import('./components/Package/InternationalPage'),
+);
 const BlogList = lazy(() => import('./components/Blog/BlogList'));
 const BlogDetailPage = lazy(() => import('./components/Blog/BlogDetail'));
 const BookingHome = lazy(() => import('./components/BookingHome'));
@@ -89,6 +92,11 @@ const App: React.FC = () => {
                 <Route
                   path="/packages/type/:typeSlug"
                   element={<PackageList />}
+                />
+                <Route path="/international" element={<InternationalPage />} />
+                <Route
+                  path="/international/:countrySlug"
+                  element={<InternationalPage />}
                 />
                 <Route path="/login" element={<AuthWrapper />} />{' '}
                 {/* Updated */}
