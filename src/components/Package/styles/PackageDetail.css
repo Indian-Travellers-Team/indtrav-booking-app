@@ -1540,3 +1540,261 @@
 .pd-page .itinerary-content li::before {
   color: var(--it-primary);
 }
+
+/* ---------- Hero without a photo ---------- */
+.pd-hero--art {
+  background:
+    radial-gradient(
+      110% 90% at 100% 0%,
+      hsla(calc(var(--dest-hue) + 60), 80%, 70%, 0.5),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      hsl(var(--dest-hue), 60%, 40%),
+      hsl(calc(var(--dest-hue) + 40), 58%, 18%)
+    );
+}
+.pd-hero__art {
+  position: absolute;
+  right: -30px;
+  top: -40px;
+  font-size: 24rem;
+  color: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+.pd-hero__countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.pd-hero__countries a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pd-hero__countries a:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.pd-hero__countries i {
+  font-size: 0.7rem;
+}
+
+/* ---------- Overview + highlights ---------- */
+.pd-overview {
+  margin-bottom: 24px;
+}
+.pd-overview__text {
+  color: var(--it-ink-2);
+  line-height: 1.7;
+}
+.pd-overview__subtitle {
+  margin: 22px 0 12px;
+  font-size: 1rem;
+}
+.pd-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-highlight {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--it-line);
+  border-radius: var(--it-radius-sm);
+  background: var(--it-canvas);
+}
+.pd-highlight__icon {
+  flex: none;
+  margin-top: 3px;
+  color: var(--it-accent);
+}
+.pd-highlight__title {
+  font-weight: 700;
+  color: var(--it-ink);
+}
+.pd-highlight__text {
+  margin-top: 2px;
+  font-size: 0.88rem;
+  color: var(--it-ink-2);
+}
+
+/* ---------- Day-by-day timeline ---------- */
+.pd-days__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.pd-days__head .mountain-section-title {
+  margin: 0;
+}
+.pd-days__toggle {
+  padding: 6px 12px;
+  border: 1px solid var(--it-line);
+  border-radius: 999px;
+  background: var(--it-surface);
+  color: var(--it-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pd-days__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The timeline spine, behind the day badges */
+.pd-days__list::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 23px;
+  width: 2px;
+  background: var(--it-line);
+}
+.pd-day + .pd-day {
+  margin-top: 10px;
+}
+.pd-day__summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--it-ink);
+}
+.pd-day__badge {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--it-primary);
+  border-radius: 14px;
+  background: var(--it-surface);
+  color: var(--it-primary);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.pd-day__badge small {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.pd-day.is-open .pd-day__badge {
+  background: var(--it-primary);
+  color: #fff;
+}
+.pd-day__title {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.pd-day__summary:hover .pd-day__title {
+  color: var(--it-primary);
+}
+.pd-day__summary > i {
+  color: var(--it-muted);
+  transition: transform 0.2s ease;
+}
+.pd-day.is-open .pd-day__summary > i {
+  transform: rotate(180deg);
+}
+.pd-day__body {
+  margin: 10px 0 6px 62px;
+  padding: 14px 16px;
+  border-radius: var(--it-radius-sm);
+  background: var(--it-canvas);
+  color: var(--it-ink-2);
+}
+.pd-day__body > :last-child {
+  margin-bottom: 0;
+}
+.pd-extra {
+  margin-top: 20px;
+}
+
+/* ---------- "Travel on your dates" quote card ---------- */
+.pd-quote {
+  padding: 20px;
+  border: 1px solid var(--it-line);
+  border-radius: var(--it-radius);
+  background: var(--it-surface);
+  box-shadow: var(--it-shadow-sm);
+}
+.pd-quote__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.pd-quote__title i {
+  color: var(--it-primary);
+}
+.pd-quote__points {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--it-ink-2);
+}
+.pd-quote__points li {
+  position: relative;
+  padding-left: 24px;
+}
+.pd-quote__points li::before {
+  content: '\f00c';
+  position: absolute;
+  left: 0;
+  font-family: 'Font Awesome 7 Free', 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--it-success);
+}
+
+/* ---------- Related trips ---------- */
+.pd-related {
+  margin-top: 48px;
+}
+.pd-related__grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+@media (max-width: 767px) {
+  .pd-highlights {
+    grid-template-columns: 1fr;
+  }
+  .pd-hero__art {
+    font-size: 14rem;
+  }
+  .pd-day__body {
+    margin-left: 0;
+  }
+}
