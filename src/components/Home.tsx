@@ -5,6 +5,7 @@ import { fetchHomeData } from '../api/homeService';
 import { HomeResponse, Section, Package } from '../types/packageTypes';
 import CallbackModal from './CallbackModal';
 import PackageSearch from './PackageSearch';
+import DestinationExplorer from './DestinationExplorer';
 import PackageCard from './Package/PackageCard';
 import '../styles/Home.css';
 
@@ -179,6 +180,8 @@ const Home: React.FC = () => {
             ))}
           </div>
         </div>
+
+        <DestinationExplorer />
 
         {/* Quick-jump category chips */}
         {homeData.sections.length > 1 && (
