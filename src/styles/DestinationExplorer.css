@@ -1,0 +1,132 @@
+.dest__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+
+.dest__filters {
+  display: flex;
+  gap: 8px;
+}
+
+.dest__filter,
+.dest__arrow {
+  border: 1px solid var(--it-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--it-ink-2);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.dest__filter {
+  padding: 8px 16px;
+}
+
+.dest__filter[aria-pressed='true'] {
+  background: var(--it-primary);
+  border-color: var(--it-primary);
+  color: #fff;
+}
+
+.dest__arrows {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.dest__arrow {
+  width: 40px;
+  height: 40px;
+}
+
+.dest__arrow:hover {
+  border-color: var(--it-primary);
+  color: var(--it-primary);
+}
+
+.dest__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(150px, 42vw, 208px);
+  gap: 16px;
+  margin: 0;
+  padding: 6px 2px 12px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.dest__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.dest__rail > li {
+  scroll-snap-align: start;
+}
+
+.dest__tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(
+    160deg,
+    hsl(var(--dest-hue), 55%, 55%),
+    hsl(calc(var(--dest-hue) + 40), 60%, 28%)
+  );
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.dest__tile:hover,
+.dest__tile:focus-visible {
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+.dest__tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dest__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 40px 14px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.dest__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dest__meta {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 767px) {
+  .dest__arrows {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest__tile {
+    transition: none;
+  }
+}

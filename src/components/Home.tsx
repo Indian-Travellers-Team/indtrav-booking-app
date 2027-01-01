@@ -5,6 +5,7 @@ import { fetchHomeData } from '../api/homeService';
 import { HomeResponse, Section, Package } from '../types/packageTypes';
 import CallbackModal from './CallbackModal';
 import PackageSearch from './PackageSearch';
+import DestinationExplorer from './DestinationExplorer';
 import PackageCard from './Package/PackageCard';
 import ReviewsSection from './Reviews/ReviewsSection';
 import '../styles/Home.css';
@@ -181,6 +182,8 @@ const Home: React.FC = () => {
           </div>
         </div>
 
+        <DestinationExplorer />
+
         {/* Quick-jump category chips */}
         {homeData.sections.length > 1 && (
           <nav id="trips" className="home-jump" aria-label="Trip categories">
@@ -209,7 +212,11 @@ const Home: React.FC = () => {
                 <h2 className="it-section-title">{section.title}</h2>
               </div>
               <Link
-                to={`/packages/type/${section.forward_to}`}
+                to={
+                  section.forward_to === 'international'
+                    ? '/international'
+                    : `/packages/type/${section.forward_to}`
+                }
                 className="it-btn it-btn--ghost view-all-link"
               >
                 View all

@@ -4,6 +4,7 @@ import type { PackageType } from '../../types/packageTypeTypes';
 import { Link } from 'react-router-dom';
 import { formatINR } from './PackageCard';
 import './styles/FeaturedPackages.css';
+import placeholder from '../../assets/package-placeholder.svg';
 
 const FeaturedPackages: React.FC = () => {
   const [featuredPackages, setFeaturedPackages] = useState<PackageType[]>([]);
@@ -51,7 +52,7 @@ const FeaturedPackages: React.FC = () => {
           <li key={pkg.id}>
             <Link to={`/packages/${pkg.slug}`} className="fp-item">
               <img
-                src={pkg.image}
+                src={pkg.image || placeholder}
                 alt={pkg.name}
                 className="fp-thumb"
                 loading="lazy"

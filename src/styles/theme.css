@@ -375,6 +375,50 @@ a {
   transform: scale(1.05);
 }
 
+/* Card without a photo: a gradient drawn from the destination's name. */
+.it-card__media--art {
+  background: linear-gradient(
+    150deg,
+    hsl(var(--dest-hue), 60%, 62%),
+    hsl(calc(var(--dest-hue) + 45), 55%, 32%)
+  );
+}
+
+.it-card__art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 5.5rem;
+  transition: transform 0.5s ease;
+}
+
+.it-card:hover .it-card__art {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.it-card__highlights {
+  list-style: none;
+  margin: -4px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--it-ink-2);
+}
+
+.it-card__highlights li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.it-card__highlights i {
+  color: var(--it-success);
+  font-size: 0.75rem;
+}
+
 .it-chip {
   display: inline-flex;
   align-items: center;

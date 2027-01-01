@@ -1,3 +1,5 @@
+import type { Country } from './countryTypes';
+
 export interface PackageMin {
   id: number;
   slug: string;
@@ -6,6 +8,7 @@ export interface PackageMin {
 
 export interface PackageResponse {
   all_packages: PackageMin[];
+  international_packages?: PackageMin[];
   summer_packages: PackageMin[];
   winter_packages: PackageMin[];
 }
@@ -14,11 +17,14 @@ export interface Package {
   id: number;
   slug: string;
   name: string;
-  image: string;
+  image: string | null;
   location: string;
+  countries?: Country[];
   days: number;
   nights: number;
   starting_price: number | null;
+  /** A few short highlight names; only sent on country pages. */
+  highlights?: string[];
 }
 
 export interface Section {

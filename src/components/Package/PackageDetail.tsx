@@ -1,17 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { fetchPackageDetail } from '../../api/packageDetailService';
+import {
+  fetchPackageDetail,
+  fetchRelatedPackages,
+} from '../../api/packageDetailService';
 import { fetchUpcomingTrips } from '../../api/upcomingTripsService';
 import CostingComponent from './CostingComponent';
 import ItineraryComponent from './ItineraryComponent';
 import UpcomingTripsWithPagination from './UpcomingTripsWithPagination';
-import { formatINR } from './PackageCard';
+import DayByDay from './DayByDay';
+import PackageCard, { formatINR } from './PackageCard';
+import CallbackModal from '../CallbackModal';
 import type { PackageDetail } from '../../types/packageDetailTypes';
 import type { UpcomingTrip } from '../../types/upcomingTripTypes';
+import type { Package } from '../../types/packageTypes';
 import { Container } from 'react-bootstrap';
+import { placeLabel } from '../../utils/place';
+import { hue } from '../../utils/hue';
 import './styles/PackageDetail.css';
 
 const TABS = [
+  { id: 'overview', label: 'Overview' },
   { id: 'itinerary', label: 'Itinerary' },
   { id: 'inclusions', label: 'Inclusions' },
   { id: 'exclusions', label: 'Exclusions' },
@@ -29,11 +38,16 @@ const PackageDetailPage: React.FC = () => {
   const [upcomingTrips, setUpcomingTrips] = useState<UpcomingTrip[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState(TABS[0].id);
+  const [related, setRelated] = useState<Package[]>([]);
+  const [quoteFor, setQuoteFor] = useState<{ id: number; name: string } | null>(
+    null,
+  );
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     setUpcomingTrips([]);
+    setRelated([]);
 
     const fetchData = async () => {
       if (!slug) {
@@ -45,6 +59,11 @@ const PackageDetailPage: React.FC = () => {
         if (cancelled) return;
         setPackageDetail(data);
         setLoading(false); // show the page now; trips fill in when ready
+
+        // Optional extra; the page is complete without it.
+        fetchRelatedPackages(slug)
+          .then((items) => !cancelled && setRelated(items))
+          .catch(() => undefined);
 
         if (data.id) {
           const trips = await fetchUpcomingTrips(data.id);
@@ -113,6 +132,18 @@ const PackageDetailPage: React.FC = () => {
   }
 
   const { costings } = packageDetail;
+  const abroad = (packageDetail.countries ?? []).filter((c) => !c.is_domestic);
+  const country = abroad[0];
+  const days = packageDetail.day_plan ?? [];
+  const highlights = packageDetail.highlights ?? [];
+  const hasOverview = !!packageDetail.overview || highlights.length > 0;
+  const hasDates = upcomingTrips.length > 0;
+  const tabs = TABS.filter((t) => t.id !== 'overview' || hasOverview).map(
+    (t) =>
+      t.id === 'dates' && !hasDates
+        ? { ...t, label: costings ? 'Prices' : 'Get a quote' }
+        : t,
+  );
   const prices = [
     costings?.quad_sharing_cost,
     costings?.triple_sharing_cost,
@@ -127,17 +158,40 @@ const PackageDetailPage: React.FC = () => {
         <nav className="pd-breadcrumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          {country && (
+            <>
+              <Link to="/international">International</Link>
+              <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              <Link to={`/international/${country.slug}`}>{country.name}</Link>
+              <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </>
+          )}
           <span aria-current="page">{packageDetail.name}</span>
         </nav>
 
         {/* Hero */}
-        <header className="pd-hero">
-          <img
-            src={packageDetail.image}
-            alt={packageDetail.name}
-            className="pd-hero__img"
-            fetchPriority="high"
-          />
+        <header
+          className={`pd-hero${packageDetail.image ? '' : ' pd-hero--art'}`}
+          style={
+            {
+              '--dest-hue': hue(placeLabel(packageDetail)),
+            } as React.CSSProperties
+          }
+        >
+          {packageDetail.image ? (
+            <img
+              src={packageDetail.image}
+              alt={packageDetail.name}
+              className="pd-hero__img"
+              fetchPriority="high"
+            />
+          ) : (
+            // No photo yet: a destination-coloured backdrop, not a grey box.
+            <i
+              className="fa-solid fa-earth-asia pd-hero__art"
+              aria-hidden="true"
+            ></i>
+          )}
           <div className="pd-hero__shade" />
           <div className="pd-hero__content">
             <div className="pd-hero__chips">
@@ -145,17 +199,27 @@ const PackageDetailPage: React.FC = () => {
                 <i className="fa-solid fa-clock" aria-hidden="true"></i>
                 {packageDetail.days}D/{packageDetail.nights}N
               </span>
-              {packageDetail.location && (
+              {placeLabel(packageDetail) && (
                 <span className="it-chip">
                   <i
                     className="fa-solid fa-location-dot"
                     aria-hidden="true"
                   ></i>
-                  {packageDetail.location}
+                  {placeLabel(packageDetail)}
                 </span>
               )}
             </div>
             <h1 className="pd-hero__title">{packageDetail.name}</h1>
+            {!!abroad.length && (
+              <div className="pd-hero__countries">
+                {abroad.map((c) => (
+                  <Link key={c.slug} to={`/international/${c.slug}`}>
+                    <i className="fa-solid fa-flag" aria-hidden="true"></i>
+                    {c.name}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </header>
 
@@ -178,7 +242,7 @@ const PackageDetailPage: React.FC = () => {
             </span>
             <div>
               <div className="pd-fact__label">Location</div>
-              <div className="pd-fact__value">{packageDetail.location}</div>
+              <div className="pd-fact__value">{placeLabel(packageDetail)}</div>
             </div>
           </div>
           <div className="pd-fact">
@@ -192,7 +256,7 @@ const PackageDetailPage: React.FC = () => {
                   ? `${upcomingTrips.length} upcoming ${
                       upcomingTrips.length === 1 ? 'date' : 'dates'
                     }`
-                  : 'On request'}
+                  : 'Flexible, your dates'}
               </div>
             </div>
           </div>
@@ -221,7 +285,7 @@ const PackageDetailPage: React.FC = () => {
 
         {/* Sticky in-page tabs */}
         <nav className="pd-tabs" aria-label="Package sections">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <a
               key={t.id}
               href={`#${t.id}`}
@@ -236,8 +300,63 @@ const PackageDetailPage: React.FC = () => {
         <div className="pd-layout">
           {/* Main column */}
           <div className="pd-main">
+            {hasOverview && (
+              <section
+                id="overview"
+                className="pd-anchor pd-overview mountain-card"
+                aria-labelledby="pd-overview-title"
+              >
+                <h3 id="pd-overview-title" className="mountain-section-title">
+                  <span className="mountain-title-inner">Trip overview</span>
+                </h3>
+                {packageDetail.overview && (
+                  <div
+                    className="pd-overview__text itinerary-content"
+                    dangerouslySetInnerHTML={{
+                      __html: packageDetail.overview,
+                    }}
+                  />
+                )}
+                {!!highlights.length && (
+                  <>
+                    <h4 className="pd-overview__subtitle">Trip highlights</h4>
+                    <ul className="pd-highlights">
+                      {highlights.map((h) => (
+                        <li key={h.title} className="pd-highlight">
+                          <i
+                            className="fa-solid fa-star pd-highlight__icon"
+                            aria-hidden="true"
+                          ></i>
+                          <div>
+                            <div className="pd-highlight__title">{h.title}</div>
+                            {h.text && (
+                              <div className="pd-highlight__text">{h.text}</div>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+            )}
+
             <section id="itinerary" className="pd-anchor itinerary-section">
-              <ItineraryComponent itinerary={packageDetail.itinerary} />
+              {days.length ? (
+                <DayByDay days={days} />
+              ) : (
+                <ItineraryComponent itinerary={packageDetail.itinerary} />
+              )}
+              {days.length > 0 &&
+                (packageDetail.sections ?? []).map((extra) => (
+                  <div
+                    key={extra.title}
+                    className="pd-extra mountain-card itinerary-content"
+                  >
+                    <h4>{extra.title}</h4>
+                    <div dangerouslySetInnerHTML={{ __html: extra.html }} />
+                  </div>
+                ))}
             </section>
 
             <div className="pd-incl-excl">
@@ -292,7 +411,32 @@ const PackageDetailPage: React.FC = () => {
                 <CostingComponent costings={packageDetail.costings} />
               </div>
 
-              <UpcomingTripsWithPagination trips={upcomingTrips} />
+              {hasDates ? (
+                <UpcomingTripsWithPagination trips={upcomingTrips} />
+              ) : (
+                <div className="pd-quote">
+                  <div className="pd-quote__title">
+                    <i
+                      className="fa-solid fa-calendar-check"
+                      aria-hidden="true"
+                    ></i>
+                    Travel on your dates
+                  </div>
+                  <ul className="pd-quote__points">
+                    <li>Pick any dates that suit your group</li>
+                    <li>Hotels and sightseeing can be changed</li>
+                    <li>Final price confirmed before you pay</li>
+                  </ul>
+                  <button
+                    type="button"
+                    className="it-btn it-btn--accent it-btn--block"
+                    onClick={() => setQuoteFor(packageDetail)}
+                  >
+                    <i className="fa-solid fa-headset" aria-hidden="true"></i>
+                    Get a free quote
+                  </button>
+                </div>
+              )}
 
               <div className="pd-help">
                 <div className="pd-help__title">Need help choosing?</div>
@@ -322,7 +466,50 @@ const PackageDetailPage: React.FC = () => {
             </div>
           </aside>
         </div>
+        {!!related.length && (
+          <section
+            className="it-section pd-related"
+            aria-labelledby="pd-related"
+          >
+            <div className="it-section-head">
+              <div>
+                <span className="it-eyebrow">You may also like</span>
+                <h2 id="pd-related" className="it-section-title">
+                  {country ? `More trips to ${country.name}` : 'Similar trips'}
+                </h2>
+              </div>
+              {country && (
+                <Link
+                  to={`/international/${country.slug}`}
+                  className="it-btn it-btn--ghost"
+                >
+                  View all
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </Link>
+              )}
+            </div>
+            <div className="it-grid pd-related__grid">
+              {related.map((pkg) => (
+                <PackageCard
+                  key={pkg.id}
+                  pkg={pkg}
+                  to={`/packages/${pkg.slug}`}
+                  onRequestCallback={setQuoteFor}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </Container>
+
+      {quoteFor && (
+        <CallbackModal
+          show
+          onHide={() => setQuoteFor(null)}
+          packageName={quoteFor.name}
+          packageId={quoteFor.id}
+        />
+      )}
 
       {/* Mobile sticky booking bar */}
       <div className="pd-mobile-bar" role="region" aria-label="Book this trip">
@@ -339,9 +526,19 @@ const PackageDetailPage: React.FC = () => {
             <span className="pd-mobile-bar__value">Contact for Pricing</span>
           )}
         </div>
-        <a href="#dates" className="it-btn it-btn--accent">
-          Check dates
-        </a>
+        {hasDates ? (
+          <a href="#dates" className="it-btn it-btn--accent">
+            Check dates
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="it-btn it-btn--accent"
+            onClick={() => setQuoteFor(packageDetail)}
+          >
+            Get quote
+          </button>
+        )}
       </div>
     </div>
   );

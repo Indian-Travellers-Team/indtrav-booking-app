@@ -10,12 +10,15 @@ import { Link } from 'react-router-dom';
 import { fetchPackages } from '../api/packageService';
 import { PackageMin, PackageResponse } from '../types/packageTypes';
 import { useAuth } from '../AuthContext';
+import { fetchCountries } from '../api/countryService';
+import type { CountrySummary } from '../types/countryTypes';
 import '../styles/Navbar.css';
 
 const Navbar: React.FC = () => {
   const [packages, setPackages] = useState<PackageMin[]>([]);
   const [summerPackages, setSummerPackages] = useState<PackageMin[]>([]);
   const [winterPackages, setWinterPackages] = useState<PackageMin[]>([]);
+  const [countries, setCountries] = useState<CountrySummary[]>([]);
   const [isExpanded, setIsExpanded] = useState(false); // Track navbar expansion
 
   const { user } = useAuth(); // Get user from Auth context
@@ -33,6 +36,9 @@ const Navbar: React.FC = () => {
     };
 
     getPackages();
+    fetchCountries()
+      .then((all) => setCountries(all.filter((c) => !c.is_domestic)))
+      .catch((error) => console.error('Failed to fetch countries:', error));
   }, []);
 
   const handleLogout = async () => {
@@ -124,6 +130,28 @@ const Navbar: React.FC = () => {
                 </NavDropdown.Item>
               ))}
             </NavDropdown>
+            {countries.length > 0 && (
+              <NavDropdown title="International" id="internationalDropdown">
+                <NavDropdown.Item
+                  as={Link}
+                  to="/international"
+                  onClick={handleNavItemClick}
+                >
+                  All international trips
+                </NavDropdown.Item>
+                <NavDropdown.Divider />
+                {countries.map((c) => (
+                  <NavDropdown.Item
+                    key={c.slug}
+                    as={Link}
+                    to={`/international/${c.slug}`}
+                    onClick={handleNavItemClick}
+                  >
+                    {c.name}
+                  </NavDropdown.Item>
+                ))}
+              </NavDropdown>
+            )}
             <a
               href="tel:+917531887472"
               className="it-btn it-btn--accent it-btn--sm nav-call-cta d-none d-lg-inline-flex"
