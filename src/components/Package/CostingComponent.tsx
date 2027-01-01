@@ -9,6 +9,15 @@ const CostingComponent: React.FC<{ costings: PackageDetail['costings'] }> = ({
   // Usually triple sharing offers the best value
   const bestValue = 'triple';
 
+  if (!costings) {
+    return (
+      <div className="costing-section">
+        <h3>Costing (Per Person)</h3>
+        <p>Price on request. Call or WhatsApp us for a quote.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="costing-section">
       <h3>Costing (Per Person)</h3>

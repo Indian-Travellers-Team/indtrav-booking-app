@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { Package } from '../../types/packageTypes';
+import { placeLabel } from '../../utils/place';
+import placeholder from '../../assets/package-placeholder.svg';
 
 export const formatINR = (value: number) =>
   `₹${value.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
@@ -28,15 +30,15 @@ const PackageCard: React.FC<PackageCardProps> = ({
   <article className="it-card">
     <Link to={to} className="it-card__media" aria-label={pkg.name}>
       <img
-        src={pkg.image}
+        src={pkg.image || placeholder}
         alt={pkg.name}
         loading={imageLoading}
         decoding="async"
       />
-      {pkg.location && (
+      {placeLabel(pkg) && (
         <span className="it-chip">
           <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
-          {pkg.location}
+          {placeLabel(pkg)}
         </span>
       )}
     </Link>

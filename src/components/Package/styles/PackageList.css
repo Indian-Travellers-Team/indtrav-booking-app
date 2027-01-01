@@ -401,3 +401,15 @@
     padding: 4px 8px;
   }
 }
+
+/* Country filter: wrap so every country is reachable without side-scrolling */
+.home-jump.intl-countries {
+  flex-wrap: wrap;
+  padding: 0 0 24px;
+}
+
+.home-jump__chip[aria-current='page'] {
+  background: var(--it-primary);
+  border-color: var(--it-primary);
+  color: #fff;
+}

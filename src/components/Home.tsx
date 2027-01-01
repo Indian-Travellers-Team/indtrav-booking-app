@@ -208,7 +208,11 @@ const Home: React.FC = () => {
                 <h2 className="it-section-title">{section.title}</h2>
               </div>
               <Link
-                to={`/packages/type/${section.forward_to}`}
+                to={
+                  section.forward_to === 'international'
+                    ? '/international'
+                    : `/packages/type/${section.forward_to}`
+                }
                 className="it-btn it-btn--ghost view-all-link"
               >
                 View all

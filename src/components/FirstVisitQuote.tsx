@@ -31,7 +31,11 @@ const FirstVisitQuote: React.FC = () => {
     setLoadError(false);
     fetchPackages()
       .then((data) => {
-        if (active) setPackages(data.all_packages);
+        if (active)
+          setPackages([
+            ...data.all_packages,
+            ...(data.international_packages ?? []),
+          ]);
       })
       .catch((error) => {
         console.error('Unable to load quote packages:', error);

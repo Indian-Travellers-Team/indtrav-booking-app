@@ -4,11 +4,19 @@ import axios from 'axios';
 import { searchPackages } from '../api/searchService';
 import { fetchFeaturedPackages } from '../api/packageTypeService';
 import type { SearchResult } from '../types/packageTypes';
+import { placeLabel } from '../utils/place';
 import '../styles/PackageSearch.css';
 
 const MIN_CHARS = 2;
 const DEBOUNCE_MS = 350;
-const HINTS = ['Kasol', 'Kedarkantha', 'Spiti Valley', 'Ladakh', 'Manali'];
+const HINTS = [
+  'Kasol',
+  'Kedarkantha',
+  'Spiti Valley',
+  'Ladakh',
+  'Manali',
+  'Vietnam',
+];
 
 // Types and erases each destination name inside the placeholder.
 const useTypewriter = (words: string[], paused: boolean) => {
@@ -185,7 +193,7 @@ const PackageSearch: React.FC = () => {
               <div className="pkg-search__meta">
                 <span className="pkg-search__name">{r.name}</span>
                 <span className="pkg-search__sub">
-                  {r.location} · {r.days}D/{r.nights}N
+                  {placeLabel(r)} · {r.days}D/{r.nights}N
                   {r.starting_price != null &&
                     ` · from ₹${r.starting_price.toLocaleString('en-IN')}`}
                 </span>
